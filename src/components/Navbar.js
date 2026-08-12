@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { site } from "@/data/config";
+import ThemeToggle from "./ThemeToggle";
 
 const navItems = [
   { label: "About", href: "/#about" },
@@ -51,7 +52,8 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden md:block">
+        <div className="hidden items-center gap-2 md:flex">
+          <ThemeToggle />
           <a
             href={site.socials.upwork}
             target="_blank"
@@ -62,13 +64,15 @@ export default function Navbar() {
           </a>
         </div>
 
-        {/* Mobile toggle */}
-        <button
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
-          aria-expanded={open}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-ink-700 text-neutral-300 md:hidden"
-        >
+        {/* Mobile controls */}
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <button
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle menu"
+            aria-expanded={open}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-ink-700 text-neutral-300"
+          >
           <div className="space-y-1.5">
             <span
               className={`block h-0.5 w-5 bg-current transition-transform ${open ? "translate-y-2 rotate-45" : ""}`}
@@ -78,7 +82,8 @@ export default function Navbar() {
               className={`block h-0.5 w-5 bg-current transition-transform ${open ? "-translate-y-2 -rotate-45" : ""}`}
             />
           </div>
-        </button>
+          </button>
+        </div>
       </nav>
 
       {/* Mobile menu */}

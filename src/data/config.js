@@ -26,11 +26,11 @@ export const site = {
 
   // Shown in the hero + about
   tagline:
-    "I build modern, responsive, and production-ready web applications using React, Next.js, JavaScript, Tailwind CSS, and reusable component systems.",
+    "I build fast, SEO-friendly web applications with Next.js — using SSR, SSG & ISR, smart caching, and clean component architecture to ship products that load fast and scale well.",
 
   bio: [
-    "I'm a Frontend Web Developer with 2.5 years of experience building modern, responsive, and user-focused web applications. I specialize in React, Next.js, JavaScript, Tailwind CSS, and component-driven development with Storybook.",
-    "I enjoy turning designs into polished user interfaces, integrating APIs, creating reusable components, working on complex workflows, and solving frontend problems to deliver reliable production-ready applications.",
+    "I'm a Frontend Web Developer with 2.5 years of experience building modern, high-performance web applications. I specialize in the Next.js App Router — choosing the right rendering strategy (SSR, SSG, ISR, or client-side) for each page, and using Server Components, data caching, and revalidation to keep apps fast and SEO-friendly.",
+    "Beyond writing UI, I care about the details that clients feel: Core Web Vitals, accessible and responsive interfaces, reusable component systems documented in Storybook, and clean API integration with proper loading, error, and empty states. My goal is simple — ship reliable, production-ready products that are fast for users and easy for teams to maintain.",
   ],
 };
 
@@ -39,16 +39,42 @@ export const site = {
 // ============================================================================
 export const skillGroups = [
   {
-    title: "Frontend Development",
-    items: ["React.js", "Next.js", "JavaScript", "HTML5", "CSS3", "Tailwind CSS"],
+    title: "Core Frontend",
+    items: ["React.js", "Next.js (App Router)", "JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3"],
   },
   {
-    title: "UI & Component Development",
-    items: ["Storybook", "Reusable Components", "Responsive Design", "Figma to Code"],
+    title: "Next.js & Rendering",
+    items: [
+      "Server-Side Rendering (SSR)",
+      "Static Generation (SSG)",
+      "Incremental Static Regeneration (ISR)",
+      "React Server Components",
+      "Route Handlers & API Routes",
+      "Dynamic & Nested Routing",
+    ],
   },
   {
-    title: "Integrations",
-    items: ["REST API Integration", "DocuSign Integration"],
+    title: "Performance & Caching",
+    items: [
+      "Data Caching & Revalidation",
+      "Core Web Vitals (LCP, CLS, INP)",
+      "Image & Font Optimization",
+      "Code Splitting & Lazy Loading",
+      "Bundle Size Optimization",
+      "SEO & Metadata API",
+    ],
+  },
+  {
+    title: "UI & Styling",
+    items: ["Tailwind CSS", "Responsive Design", "Reusable Component Systems", "Storybook", "Figma to Code", "Accessibility (a11y)"],
+  },
+  {
+    title: "State & Data",
+    items: ["React Query / TanStack Query", "Context API", "Redux Toolkit", "REST API Integration", "Form Handling & Validation"],
+  },
+  {
+    title: "Tooling & Workflow",
+    items: ["Git & GitHub", "Vercel Deployment", "CI/CD Basics", "npm / package management", "ESLint & Prettier", "DocuSign Integration"],
   },
 ];
 
@@ -60,17 +86,17 @@ export const experience = {
   position: "Frontend Web Developer",
   duration: "2.5 Years",
   description:
-    "Working on modern web applications with a focus on frontend development, responsive UI implementation, reusable components, API integration, and complex application workflows.",
+    "Building modern, high-performance web applications with Next.js and React — choosing the right rendering strategy per page, optimizing performance, and shipping reusable, well-tested UI for production.",
   // Draft bullets — easy to replace with your real responsibilities/achievements.
   bullets: [
-    "Developed responsive web application interfaces",
-    "Built reusable React components",
-    "Integrated REST APIs",
-    "Converted design requirements into production-ready UI",
-    "Worked with complex frontend workflows",
-    "Implemented loading, error, and empty states",
-    "Worked with reusable component systems",
-    "Debugged and improved existing frontend functionality",
+    "Built production apps with the Next.js App Router using SSR, SSG, and ISR where appropriate",
+    "Improved page load times and Core Web Vitals through caching, code splitting, and image optimization",
+    "Developed reusable, accessible React component systems documented in Storybook",
+    "Integrated REST APIs with data caching, revalidation, and robust loading/error/empty states",
+    "Converted Figma designs into pixel-accurate, fully responsive interfaces",
+    "Implemented SEO improvements with the Next.js Metadata API and server rendering",
+    "Refactored and debugged existing codebases to improve reliability and maintainability",
+    "Collaborated using Git/GitHub and shipped to production via Vercel",
   ],
 };
 
@@ -78,14 +104,14 @@ export const experience = {
 // SERVICES — "How I Can Help"
 // ============================================================================
 export const services = [
-  { no: "01", title: "React Development", desc: "Build modern and scalable React applications." },
-  { no: "02", title: "Next.js Development", desc: "Build fast and responsive Next.js applications." },
-  { no: "03", title: "Figma to React / Next.js", desc: "Convert Figma designs into responsive, production-ready interfaces." },
-  { no: "04", title: "API Integration", desc: "Integrate REST APIs and connect frontend applications with backend services." },
-  { no: "05", title: "UI Development", desc: "Build responsive and reusable UI components using Tailwind CSS." },
-  { no: "06", title: "Bug Fixing & Improvements", desc: "Fix frontend issues, improve existing applications, and implement new functionality." },
-  { no: "07", title: "Storybook Components", desc: "Build reusable and documented UI components using Storybook." },
-  { no: "08", title: "DocuSign Integration", desc: "Build frontend workflows around document signing and DocuSign integration." },
+  { no: "01", title: "Next.js App Development", desc: "Full Next.js apps on the App Router — with SSR, SSG, or ISR chosen per page for the best speed and SEO." },
+  { no: "02", title: "Performance Optimization", desc: "Improve Core Web Vitals and load times with caching, image/font optimization, code splitting, and smaller bundles." },
+  { no: "03", title: "SEO-Friendly Websites", desc: "Server-rendered, statically generated pages with proper metadata so your site ranks and loads instantly." },
+  { no: "04", title: "React Development", desc: "Modern, scalable React apps with clean state management and reusable, maintainable components." },
+  { no: "05", title: "Figma to React / Next.js", desc: "Pixel-accurate, fully responsive interfaces converted from Figma into production-ready code." },
+  { no: "06", title: "API Integration", desc: "Connect frontends to REST APIs with caching, revalidation, and proper loading/error/empty states." },
+  { no: "07", title: "Component Systems & Storybook", desc: "Reusable, documented, accessible UI component libraries that keep teams fast and consistent." },
+  { no: "08", title: "Bug Fixing & Rescue Work", desc: "Fix issues, refactor messy code, and ship new features on existing React/Next.js projects." },
 ];
 
 // ============================================================================
@@ -105,13 +131,14 @@ export const process = [
 // NOTE: intentionally NO fake earnings, JSS, client count, reviews, or jobs.
 // ============================================================================
 export const freelanceCapabilities = [
+  "Next.js (SSR / SSG / ISR)",
   "React Development",
-  "Next.js Development",
+  "Performance Optimization",
+  "SEO & Core Web Vitals",
   "Figma to React",
   "Responsive UI",
-  "API Integration",
+  "API Integration & Caching",
   "Tailwind CSS",
   "Storybook",
-  "Bug Fixing",
-  "DocuSign Integration",
+  "Bug Fixing & Refactoring",
 ];

@@ -54,8 +54,16 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrains.variable} dark`}>
-      <body>{children}</body>
+    <html lang="en" className={`${inter.variable} ${jetbrains.variable} dark`} suppressHydrationWarning>
+      <body>
+        {/* Apply saved theme before paint to avoid a flash of the wrong theme */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('theme');var e=document.documentElement;if(t==='light'){e.classList.remove('dark');e.classList.add('light');}else{e.classList.add('dark');e.classList.remove('light');}}catch(_){}})();`,
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

@@ -79,3 +79,51 @@ body {
     linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 48px 48px;
 }
+
+/* ============================================================
+   Light mode — remap the dark-first utilities under html.light
+   ============================================================ */
+html.light body {
+  @apply bg-neutral-50 text-neutral-700;
+}
+
+/* Text */
+html.light .text-white { color: #0f0f11; }
+html.light .text-neutral-200 { color: #27272a; }
+html.light .text-neutral-300 { color: #3f3f46; }
+html.light .text-neutral-400 { color: #52525b; }
+html.light .text-neutral-500 { color: #71717a; }
+html.light .text-ink-700 { color: #cbccd1; }
+html.light .text-accent { color: #b45309; }
+
+/* Backgrounds */
+html.light .bg-ink-950 { background-color: #f7f7f8; }
+html.light .bg-ink-900,
+html.light .bg-ink-900\/70,
+html.light .bg-ink-900\/60 { background-color: #ffffff; }
+html.light .bg-ink-850,
+html.light .hover\:bg-ink-850:hover { background-color: #f1f1f4; }
+html.light .hover\:bg-ink-800:hover { background-color: #ececef; }
+html.light .bg-ink-950\/80,
+html.light .bg-ink-950\/95 { background-color: rgba(255, 255, 255, 0.82); }
+html.light .bg-ink-700\/40,
+html.light .bg-ink-700 { background-color: #e4e4e7; }
+
+/* Borders */
+html.light .border-ink-700,
+html.light .border-ink-700\/70,
+html.light .border-ink-700\/60,
+html.light .border-ink-600 { border-color: #e4e4e7; }
+html.light .divide-ink-700\/60 > :not([hidden]) ~ :not([hidden]) { border-color: #e4e4e7; }
+
+/* Grid background lines flip to dark on light */
+html.light .bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+}
+
+/* Light scrollbar */
+html.light ::-webkit-scrollbar-track { background: #f7f7f8; }
+html.light ::-webkit-scrollbar-thumb { background: #d4d4d8; border-color: #f7f7f8; }
+html.light ::-webkit-scrollbar-thumb:hover { background: #b8b8bf; }
