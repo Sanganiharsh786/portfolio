@@ -76,6 +76,19 @@ export const skillGroups = [
     title: "Tooling & Workflow",
     items: ["Git & GitHub", "Vercel Deployment", "CI/CD Basics", "npm / package management", "ESLint & Prettier", "DocuSign Integration"],
   },
+  {
+    title: "AI-Assisted Development",
+    items: [
+      "Claude",
+      "Cursor",
+      "Kiro",
+      "GitHub Copilot",
+      "Prompt Engineering",
+      "Spec-Driven Development",
+      "AI Code Review",
+      "Faster, Reliable Delivery",
+    ],
+  },
 ];
 
 // ============================================================================
@@ -112,6 +125,7 @@ export const services = [
   { no: "06", title: "API Integration", desc: "Connect frontends to REST APIs with caching, revalidation, and proper loading/error/empty states." },
   { no: "07", title: "Component Systems & Storybook", desc: "Reusable, documented, accessible UI component libraries that keep teams fast and consistent." },
   { no: "08", title: "Bug Fixing & Rescue Work", desc: "Fix issues, refactor messy code, and ship new features on existing React/Next.js projects." },
+  { no: "09", title: "AI-Accelerated Delivery", desc: "Ship faster with an AI-assisted workflow — Claude, Cursor & Kiro with careful prompt management and human review, so speed never costs quality." },
 ];
 
 // ============================================================================

@@ -65,6 +65,18 @@ export default function UpworkCTA() {
                   </span>
                   Open to remote projects · Any time zone
                 </p>
+
+                {/* Honest positioning cues — no fabricated metrics. */}
+                <div className="mt-4 flex flex-wrap justify-center gap-2">
+                  {["Remote-first", "Async-friendly", "Fast to reply"].map((badge) => (
+                    <span
+                      key={badge}
+                      className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-[11px] text-accent"
+                    >
+                      {badge}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
