@@ -48,12 +48,12 @@ export default function Globe3D({ className = "" }) {
             atmosphere: "#7dd3fc",
           }
         : {
-            globe: 0x0b0b0d,
-            emissive: 0x111114,
-            emissiveIntensity: 0.35,
-            dot: "#fdda1e",
-            dotDim: "rgba(253,218,30,0.28)",
-            atmosphere: "#fdda1e",
+            globe: 0x0d111a,
+            emissive: 0x131824,
+            emissiveIntensity: 0.4,
+            dot: "#38bdf8",
+            dotDim: "rgba(56,189,248,0.3)",
+            atmosphere: "#38bdf8",
           };
 
       world = Globe()(container)
@@ -110,7 +110,9 @@ export default function Globe3D({ className = "" }) {
   }, [isLight]);
 
   return (
-    <div className={`relative mx-auto aspect-square w-full max-w-[440px] ${className}`}>
+    <div
+      className={`relative mx-auto aspect-square w-full max-w-[260px] xs:max-w-[300px] sm:max-w-[380px] lg:max-w-[440px] ${className}`}
+    >
       <div ref={containerRef} className="relative h-full w-full [&>canvas]:!rounded-full" />
     </div>
   );

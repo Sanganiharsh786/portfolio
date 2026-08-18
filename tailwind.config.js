@@ -7,20 +7,26 @@ module.exports = {
   ],
   theme: {
     extend: {
+      // Small-phone breakpoint — the 360–430px band where headings overflow.
+      screens: {
+        xs: "420px",
+      },
+      // Every themed colour resolves through a CSS variable defined in
+      // globals.css, so `.light` / `.dark` swap the whole palette in one place
+      // instead of needing a per-utility override for each theme.
       colors: {
-        // Neutral, developer-focused palette (dark-first)
         ink: {
-          950: "#0a0a0b",
-          900: "#0f0f11",
-          850: "#141417",
-          800: "#1a1a1e",
-          700: "#26262c",
-          600: "#33333b",
+          950: "rgb(var(--ink-950) / <alpha-value>)",
+          900: "rgb(var(--ink-900) / <alpha-value>)",
+          850: "rgb(var(--ink-850) / <alpha-value>)",
+          800: "rgb(var(--ink-800) / <alpha-value>)",
+          700: "rgb(var(--ink-700) / <alpha-value>)",
+          600: "rgb(var(--ink-600) / <alpha-value>)",
         },
         accent: {
-          DEFAULT: "#fdda1e", // warm amber accent
-          soft: "#fef4bc",
-          muted: "#65570c",
+          DEFAULT: "rgb(var(--accent) / <alpha-value>)",
+          soft: "rgb(var(--accent-soft) / <alpha-value>)",
+          muted: "rgb(var(--accent-muted) / <alpha-value>)",
         },
       },
       fontFamily: {

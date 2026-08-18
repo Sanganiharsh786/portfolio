@@ -23,7 +23,7 @@ export default function Projects() {
         </Reveal>
       )}
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-5 sm:gap-6 lg:grid-cols-2">
         {projects.map((project, i) => (
           <Reveal key={project.id} delay={(i % 2) * 100}>
             <ProjectCard project={project} />

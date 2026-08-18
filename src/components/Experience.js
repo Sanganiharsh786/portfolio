@@ -7,7 +7,7 @@ export default function Experience() {
   return (
     <Section id="experience" eyebrow="Experience" title="Where I've worked">
       <Reveal>
-        <div className="card p-6 sm:p-8">
+        <div className="card p-5 sm:p-8">
           <div className="flex flex-col gap-4 border-b border-ink-700/60 pb-6 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex items-start gap-4">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-ink-700 bg-ink-850 text-accent">

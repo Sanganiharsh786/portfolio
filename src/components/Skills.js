@@ -10,7 +10,7 @@ export default function Skills() {
       title="Technologies I work with"
       intro="The tools I use day to day to build and ship production-ready frontends."
     >
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
         {skillGroups.map((group, i) => (
           <Reveal key={group.title} delay={i * 100}>
             <div className="card h-full p-6">

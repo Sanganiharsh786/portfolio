@@ -3,13 +3,13 @@ import Reveal from "./Reveal";
 // Standard section shell with an optional eyebrow label + heading.
 export default function Section({ id, eyebrow, title, intro, children, className = "" }) {
   return (
-    <section id={id} className={`scroll-mt-24 py-20 sm:py-28 ${className}`}>
+    <section id={id} className={`scroll-mt-20 py-16 sm:py-20 lg:py-28 ${className}`}>
       <div className="container-content">
         {(eyebrow || title) && (
-          <Reveal className="mb-12 max-w-2xl">
+          <Reveal className="mb-10 max-w-2xl sm:mb-12">
             {eyebrow && <span className="eyebrow">{eyebrow}</span>}
             {title && (
-              <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+              <h2 className="text-2xl font-semibold tracking-tight text-white xs:text-3xl sm:text-4xl">
                 {title}
               </h2>
             )}

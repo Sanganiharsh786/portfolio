@@ -2,25 +2,95 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+/* ============================================================
+   Theme tokens. Tailwind's ink/accent colours resolve through
+   these, so a theme swap is just a redefinition of the vars.
+   Values are space-separated RGB channels for <alpha-value>.
+   ============================================================ */
+:root,
+html.dark {
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+
+  /* Surfaces — very slightly blue-tinted rather than pure black, which
+     reads as intentional instead of "unstyled" and softens the contrast. */
+  --ink-950: 8 11 18;
+  --ink-900: 13 17 26;
+  --ink-850: 19 24 36;
+  --ink-800: 26 32 48;
+  --ink-700: 38 45 63;
+  --ink-600: 56 65 90;
+
+  /* Sky accent, matching light mode. Brighter here so it holds up on dark. */
+  --accent: 56 189 248;
+  --accent-soft: 165 227 253;
+  --accent-muted: 12 74 110;
+
+  /* Text ramp */
+  --text-strong: 255 255 255;
+  --text-base: 203 213 225;
+  --text-muted: 148 163 184;
+  --text-faint: 100 116 139;
+
+  --shadow-color: 0 0 0;
+  --grid-line: 255 255 255;
+  --grid-alpha: 0.035;
+}
+
+html.light {
+  --ink-950: 248 250 252;
+  --ink-900: 255 255 255;
+  --ink-850: 241 245 249;
+  --ink-800: 233 238 245;
+  --ink-700: 226 232 240;
+  --ink-600: 203 213 225;
+
+  --accent: 2 132 199;
+  --accent-soft: 56 189 248;
+  --accent-muted: 186 230 253;
+
+  --text-strong: 15 23 42;
+  --text-base: 51 65 85;
+  --text-muted: 71 85 105;
+  --text-faint: 100 116 139;
+
+  --shadow-color: 15 23 42;
+  --grid-line: 15 23 42;
+  --grid-alpha: 0.05;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  /* Stop iOS Safari from inflating type when the phone is rotated. */
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  @apply bg-ink-950 text-neutral-300 antialiased;
+  @apply bg-ink-950 antialiased;
+  color: rgb(var(--text-base));
   font-feature-settings: "cv11", "ss01";
+  /* Safety net: decorative blurs/glows must never create a sideways scroll. */
+  overflow-x: hidden;
 }
 
-/* Selection */
+/* Respect the OS "reduce motion" setting. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 ::selection {
-  background: rgba(253, 218, 30, 0.25);
-  color: #fff;
+  background: rgb(var(--accent) / 0.25);
+  color: rgb(var(--text-strong));
 }
 
 /* Custom scrollbar (subtle, developer-focused) */
@@ -29,20 +99,38 @@ body {
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a0b;
+  background: rgb(var(--ink-950));
 }
 ::-webkit-scrollbar-thumb {
-  background: #26262c;
+  background: rgb(var(--ink-700));
   border-radius: 9999px;
-  border: 2px solid #0a0a0b;
+  border: 2px solid rgb(var(--ink-950));
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #33333b;
+  background: rgb(var(--ink-600));
 }
+
+/* Firefox */
+html {
+  scrollbar-color: rgb(var(--ink-700)) rgb(var(--ink-950));
+  scrollbar-width: thin;
+}
+
+/* ============================================================
+   Text ramp — components use neutral-* names; map them onto the
+   themed tokens so both themes stay legible from one source.
+   ============================================================ */
+.text-white { color: rgb(var(--text-strong)); }
+.text-neutral-200 { color: rgb(var(--text-base)); }
+.text-neutral-300 { color: rgb(var(--text-base)); }
+.text-neutral-400 { color: rgb(var(--text-muted)); }
+.text-neutral-500 { color: rgb(var(--text-faint)); }
+.text-neutral-600 { color: rgb(var(--text-faint) / 0.8); }
+.text-neutral-700 { color: rgb(var(--text-faint) / 0.6); }
 
 @layer components {
   .container-content {
-    @apply mx-auto w-full max-w-content px-6 sm:px-8;
+    @apply mx-auto w-full max-w-content px-5 sm:px-6 lg:px-8;
   }
 
   /* Section eyebrow label */
@@ -54,122 +142,68 @@ body {
     @apply rounded-2xl border border-ink-700/70 bg-ink-900/60 backdrop-blur-sm;
   }
 
+  /* min-h-11 keeps every button at the 44px minimum touch target. */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950;
   }
   .btn-primary {
-    @apply btn bg-accent text-ink-950 hover:brightness-110 hover:shadow-[0_0_30px_-8px_rgba(253,218,30,0.6)];
+    @apply btn bg-accent font-semibold text-ink-950 hover:brightness-110;
+    box-shadow: 0 8px 24px -10px rgb(var(--accent) / 0.65);
   }
+  .btn-primary:hover {
+    box-shadow: 0 10px 30px -8px rgb(var(--accent) / 0.75);
+  }
+  /* NOTE: these use var() rather than @apply text-neutral-*, because @apply
+     inlines Tailwind's literal grey and would ignore the themed ramp below. */
   .btn-outline {
-    @apply btn border border-ink-600 text-neutral-200 hover:border-neutral-400 hover:bg-ink-800;
+    @apply btn border border-ink-600 hover:border-accent/50 hover:bg-ink-800 hover:text-accent;
+    color: rgb(var(--text-base));
   }
   .btn-ghost {
-    @apply btn text-neutral-400 hover:text-white hover:bg-ink-800;
+    @apply btn hover:bg-ink-800 hover:text-accent;
+    color: rgb(var(--text-muted));
   }
 
   .tag {
-    @apply inline-flex items-center rounded-full border border-ink-700 bg-ink-850 px-3 py-1 font-mono text-xs text-neutral-400;
+    @apply inline-flex max-w-full items-center break-words rounded-full border border-ink-700 bg-ink-850 px-3 py-1 font-mono text-xs;
+    color: rgb(var(--text-muted));
   }
+}
+
+/* Light mode uses a dark-on-light primary button, so the label must flip. */
+html.light .btn-primary {
+  color: #ffffff;
 }
 
 /* Subtle grid background helper */
 .bg-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgb(var(--grid-line) / var(--grid-alpha)) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--grid-line) / var(--grid-alpha)) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
 /* ============================================================
-   Light mode — remap the dark-first utilities under html.light
+   Scroll reveal — driven by the IntersectionObserver in Reveal.js.
+   Starts hidden only when JS is present, so no-JS still shows content.
    ============================================================ */
-html.light body {
-  @apply bg-neutral-50 text-neutral-700;
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
 }
 
-/* Text */
-html.light .text-white { color: #0f0f11; }
-html.light .text-neutral-200 { color: #27272a; }
-html.light .text-neutral-300 { color: #3f3f46; }
-html.light .text-neutral-400 { color: #52525b; }
-html.light .text-neutral-500 { color: #71717a; }
-html.light .text-ink-700 { color: #cbccd1; }
-html.light .text-accent { color: #0284c7; }
-
-/* Backgrounds */
-html.light .bg-ink-950 { background-color: #f7f7f8; }
-html.light .bg-ink-900,
-html.light .bg-ink-900\/70,
-html.light .bg-ink-900\/60 { background-color: #ffffff; }
-html.light .bg-ink-850,
-html.light .hover\:bg-ink-850:hover { background-color: #f1f1f4; }
-html.light .hover\:bg-ink-800:hover { background-color: #ececef; }
-html.light .bg-ink-950\/80,
-html.light .bg-ink-950\/95 { background-color: rgba(255, 255, 255, 0.82); }
-html.light .bg-ink-700\/40,
-html.light .bg-ink-700 { background-color: #e4e4e7; }
-
-/* Borders */
-html.light .border-ink-700,
-html.light .border-ink-700\/70,
-html.light .border-ink-700\/60,
-html.light .border-ink-600 { border-color: #e4e4e7; }
-html.light .divide-ink-700\/60 > :not([hidden]) ~ :not([hidden]) { border-color: #e4e4e7; }
-
-/* Grid background lines flip to dark on light */
-html.light .bg-grid {
-  background-image:
-    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
-
-/* Light scrollbar */
-html.light ::-webkit-scrollbar-track { background: #f7f7f8; }
-html.light ::-webkit-scrollbar-thumb { background: #d4d4d8; border-color: #f7f7f8; }
-html.light ::-webkit-scrollbar-thumb:hover { background: #b8b8bf; }
-
-/* Accent selection reads dark on light */
-html.light ::selection {
-  background: rgba(2, 132, 199, 0.16);
-  color: #0f0f11;
-}
-
-/* Yellow → pale-yellow gradient headings are invisible on white, so
-   remap the gradient stops to a legible blue ramp in light mode. */
-html.light .from-accent {
-  --tw-gradient-from: #0284c7 var(--tw-gradient-from-position);
-  --tw-gradient-to: rgba(2, 132, 199, 0) var(--tw-gradient-to-position);
-  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
-}
-html.light .to-accent-soft {
-  --tw-gradient-to: #38bdf8 var(--tw-gradient-to-position);
-}
-
-/* Solid blue primary button — pure yellow looks weak on a white page. */
-html.light .btn-primary {
-  background-color: #0284c7;
-  color: #ffffff;
-}
-html.light .btn-primary:hover {
-  filter: none;
-  background-color: #0369a1;
-  box-shadow: 0 10px 30px -12px rgba(2, 132, 199, 0.55);
-}
-
-/* Accent chips / icon bubbles: bump the tint so blue shows on white. */
-html.light .bg-accent\/10 { background-color: rgba(2, 132, 199, 0.1); }
-html.light .bg-accent\/15 { background-color: rgba(2, 132, 199, 0.12); }
-html.light .text-accent { color: #0284c7; }
-
-/* Focus ring visibility */
-html.light .focus-visible\:ring-accent\/60:focus-visible {
-  --tw-ring-color: rgba(2, 132, 199, 0.55);
-}
-
-/* Accent borders + hover states → sky blue on light (were amber-yellow). */
-html.light .border-accent\/30 { border-color: rgba(2, 132, 199, 0.3); }
-html.light .border-accent\/40 { border-color: rgba(2, 132, 199, 0.4); }
-html.light .hover\:border-accent\/40:hover { border-color: rgba(2, 132, 199, 0.5); }
-html.light .hover\:border-accent\/50:hover { border-color: rgba(2, 132, 199, 0.6); }
-html.light .group:hover .group-hover\:text-accent { color: #0284c7; }
-html.light .hover\:text-accent:hover { color: #0369a1; }

@@ -1,10 +1,9 @@
 import { site } from "@/data/config";
-import { GitHubIcon, LinkedInIcon, UpworkIcon, MailIcon } from "./Icons";
+import { GitHubIcon, LinkedInIcon, MailIcon } from "./Icons";
 
 const links = [
-  { key: "github", label: "GitHub", href: site.socials.github, Icon: GitHubIcon },
   { key: "linkedin", label: "LinkedIn", href: site.socials.linkedin, Icon: LinkedInIcon },
-  { key: "upwork", label: "Upwork", href: site.socials.upwork, Icon: UpworkIcon },
+  { key: "github", label: "GitHub", href: site.socials.github, Icon: GitHubIcon },
   { key: "email", label: "Email", href: site.socials.email, Icon: MailIcon },
 ];
 

@@ -40,8 +40,8 @@ export default function ProjectCard({ project }) {
       </div>
 
       {/* Body */}
-      <div className="flex flex-1 flex-col p-6">
-        <div className="mb-2 flex items-center justify-between gap-3">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           <span className="font-mono text-xs text-neutral-500">{category}</span>
           <span className="font-mono text-xs text-neutral-600">{role}</span>
         </div>

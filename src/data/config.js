@@ -15,12 +15,9 @@ export const site = {
   email: "sanganihrash786@gmail.com",
 
   // --- Social / profile links -------------------------------------------------
-  // Replace "#" with your real URLs. Buttons pointing at "#" are still shown,
-  // but update them so they don't lead to a dead link.
   socials: {
     github: "https://github.com/sanganiharsh786",
-    linkedin: "#", // [ADD LINKEDIN LINK]
-    upwork: "#", // [ADD UPWORK LINK]
+    linkedin: "https://www.linkedin.com/in/harsh-sangani-38334222a/",
     email: "mailto:sanganihrash786@gmail.com",
   },
 
@@ -141,8 +138,8 @@ export const process = [
 ];
 
 // ============================================================================
-// UPWORK / FREELANCE — capabilities list.
-// NOTE: intentionally NO fake earnings, JSS, client count, reviews, or jobs.
+// FREELANCE — capabilities list.
+// NOTE: intentionally NO fake earnings, client count, reviews, or job stats.
 // ============================================================================
 export const freelanceCapabilities = [
   "Next.js (SSR / SSG / ISR)",

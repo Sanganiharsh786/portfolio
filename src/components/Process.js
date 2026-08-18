@@ -10,7 +10,7 @@ export default function Process() {
       title="How I work"
       intro="A simple, reliable process for turning requirements into production-ready interfaces."
     >
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
         {process.map((step, i) => (
           <Reveal key={step.no} delay={(i % 3) * 80}>
             <div className="card group relative h-full p-6 transition-colors duration-300 hover:border-accent/40">

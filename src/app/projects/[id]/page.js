@@ -25,7 +25,7 @@ function Prose({ title, children }) {
   return (
     <Reveal className="border-t border-ink-700/60 py-8 first:border-t-0">
       <h2 className="mb-3 text-sm font-mono uppercase tracking-[0.2em] text-accent">{title}</h2>
-      <div className="text-base leading-relaxed text-neutral-300">{children}</div>
+      <div className="text-[15px] leading-relaxed text-neutral-300 sm:text-base">{children}</div>
     </Reveal>
   );
 }
@@ -53,7 +53,7 @@ export default function CaseStudyPage({ params }) {
   return (
     <>
       <Navbar />
-      <main className="pt-28">
+      <main className="pt-24 sm:pt-28">
         <article className="container-content max-w-4xl pb-20">
           {/* Back */}
           <Reveal>
@@ -75,10 +75,10 @@ export default function CaseStudyPage({ params }) {
                 </span>
               )}
             </div>
-            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+            <h1 className="mt-3 text-[1.75rem] font-semibold leading-tight tracking-tight text-white xs:text-3xl sm:text-4xl lg:text-5xl">
               {project.title}
             </h1>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-400">
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-neutral-400 sm:text-lg">
               {project.description}
             </p>
 
@@ -110,7 +110,7 @@ export default function CaseStudyPage({ params }) {
 
           {/* Hero image / placeholder */}
           <Reveal className="mt-10" delay={80}>
-            <div className="aspect-[16/9] overflow-hidden rounded-2xl border border-ink-700/70 bg-ink-850">
+            <div className="aspect-[16/10] overflow-hidden sm:aspect-[16/9] rounded-2xl border border-ink-700/70 bg-ink-850">
               {hasImages ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img

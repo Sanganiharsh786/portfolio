@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { site } from "@/data/config";
 import SocialLinks from "./SocialLinks";
-import { ArrowRight, UpworkIcon, MapPinIcon, CheckIcon } from "./Icons";
+import { ArrowRight, MailIcon, MapPinIcon, CheckIcon } from "./Icons";
 
 // Front-of-house credibility: the stack a client is hiring for, at a glance.
 const TECH = ["Next.js", "React", "TypeScript", "Tailwind CSS", "SEO", "AI-Assisted"];
@@ -11,13 +11,13 @@ const CAPS = ["SSR · SSG · ISR", "Core Web Vitals", "Figma → Code"];
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
+    <section className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28">
       {/* Background: subtle grid + radial glow */}
       <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
       <div className="pointer-events-none absolute -top-40 left-1/4 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-accent/10 blur-[120px]" />
 
       <div className="container-content relative">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+        <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           {/* ---------- Left: pitch ---------- */}
           <div className="text-center lg:text-left">
             <div className="mb-6 inline-flex animate-fade-in items-center gap-2 rounded-full border border-ink-700 bg-ink-900/70 px-4 py-1.5 text-xs text-neutral-400">
@@ -28,7 +28,7 @@ export default function Hero() {
               Available for freelance projects
             </div>
 
-            <h1 className="animate-fade-up text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 className="animate-fade-up text-[1.75rem] font-semibold leading-[1.15] tracking-tight text-white xs:text-4xl sm:text-5xl sm:leading-[1.08] lg:text-6xl">
               I build fast,
               <span className="block bg-gradient-to-r from-accent to-accent-soft bg-clip-text text-transparent">
                 SEO-friendly web apps
@@ -59,13 +59,8 @@ export default function Hero() {
               <Link href="/#work" className="btn-primary w-full sm:w-auto">
                 View My Work <ArrowRight className="h-4 w-4" />
               </Link>
-              <a
-                href={site.socials.upwork}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-outline w-full sm:w-auto"
-              >
-                <UpworkIcon className="h-4 w-4" /> Hire Me on Upwork
+              <a href={site.socials.email} className="btn-outline w-full sm:w-auto">
+                <MailIcon className="h-4 w-4" /> Get in Touch
               </a>
             </div>
 
@@ -100,7 +95,7 @@ export default function Hero() {
               </div>
 
               {/* Code body */}
-              <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed">
+              <pre className="overflow-x-auto p-4 font-mono text-[10.5px] leading-relaxed xs:text-[11.5px] sm:p-5 sm:text-[13px]">
                 <code className="grid">
                   <Line n="1">
                     <T c="#6b7280">// Fast by default — SSR + smart caching</T>
@@ -148,18 +143,13 @@ export default function Hero() {
               </pre>
 
               {/* Capability chips */}
-              <div className="flex flex-wrap gap-2 border-t border-white/5 bg-white/[0.02] px-5 py-4">
+              <div className="flex flex-wrap gap-2 border-t border-white/5 bg-white/[0.02] px-4 py-3 sm:px-5 sm:py-4">
                 {CAPS.map((cap) => (
                   <span
                     key={cap}
-                    className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[11px]"
-                    style={{
-                      color: "#fdda1e",
-                      backgroundColor: "rgba(253,218,30,0.1)",
-                      border: "1px solid rgba(253,218,30,0.25)",
-                    }}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent/10 px-2.5 py-1 font-mono text-[11px] text-accent"
                   >
-                    <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: "#fdda1e" }} />
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                     {cap}
                   </span>
                 ))}
@@ -175,7 +165,7 @@ export default function Hero() {
 // One line of the fake editor, with a muted line number.
 function Line({ n, children }) {
   return (
-    <span className="grid grid-cols-[1.5rem_1fr] gap-4">
+    <span className="grid grid-cols-[1.25rem_1fr] gap-3 sm:grid-cols-[1.5rem_1fr] sm:gap-4">
       <span className="select-none text-right text-neutral-600">{n}</span>
       <span className="whitespace-pre">{children}</span>
     </span>
