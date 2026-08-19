@@ -27,6 +27,7 @@ module.exports = {
           DEFAULT: "rgb(var(--accent) / <alpha-value>)",
           soft: "rgb(var(--accent-soft) / <alpha-value>)",
           muted: "rgb(var(--accent-muted) / <alpha-value>)",
+          alt: "rgb(var(--accent-alt) / <alpha-value>)",
         },
       },
       fontFamily: {

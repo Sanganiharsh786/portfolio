@@ -1,156 +1,143 @@
 import Link from "next/link";
-import { site } from "@/data/config";
+import { hero, site, stages } from "@/data/config";
 import SocialLinks from "./SocialLinks";
-import { ArrowRight, MailIcon, MapPinIcon, CheckIcon } from "./Icons";
+import { ArrowRight, MapPinIcon } from "./Icons";
 
-// Front-of-house credibility: the stack a client is hiring for, at a glance.
-const TECH = ["Next.js", "React", "TypeScript", "Tailwind CSS", "SEO", "AI-Assisted"];
-
-// What a client actually buys — shown as chips on the code window.
-const CAPS = ["SSR · SSG · ISR", "Core Web Vitals", "Figma → Code"];
+// The stack a client is actually hiring for. Deliberately short — a long list
+// reads as "I've tried things", a short one reads as "this is what I do".
+const STACK = ["React", "Next.js", "TypeScript", "Tailwind CSS", "Node.js"];
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28">
-      {/* Background: subtle grid + radial glow */}
-      <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
-      <div className="pointer-events-none absolute -top-40 left-1/4 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-accent/10 blur-[120px]" />
+    <section
+      id="home"
+      className="relative scroll-mt-20 overflow-hidden pt-28 pb-14 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24"
+    >
+      {/* Background: subtle grid + a single soft glow. No particles, no mesh. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top,black,transparent_72%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 left-1/3 h-[460px] w-[460px] -translate-x-1/2 rounded-full bg-accent/10 blur-[130px]"
+      />
 
       <div className="container-content relative">
-        <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          {/* ---------- Left: pitch ---------- */}
+        <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
+          {/* ---------- Left: the pitch ---------- */}
           <div className="text-center lg:text-left">
-            <div className="mb-6 inline-flex animate-fade-in items-center gap-2 rounded-full border border-ink-700 bg-ink-900/70 px-4 py-1.5 text-xs text-neutral-400">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-green-400" />
+            <p className="mb-6 inline-flex animate-fade-in items-center gap-2.5 rounded-full border border-ink-700 bg-ink-900/70 px-3.5 py-1.5 text-[12px] text-neutral-300 sm:px-4 sm:text-[13px]">
+              <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
               </span>
-              Available for freelance projects
-            </div>
-
-            <h1 className="animate-fade-up text-[1.75rem] font-semibold leading-[1.15] tracking-tight text-white xs:text-4xl sm:text-5xl sm:leading-[1.08] lg:text-6xl">
-              I build fast,
-              <span className="block bg-gradient-to-r from-accent to-accent-soft bg-clip-text text-transparent">
-                SEO-friendly web apps
-              </span>
-              with Next.js &amp; React.
-            </h1>
-
-            <p className="mx-auto mt-6 max-w-xl animate-fade-up text-base leading-relaxed text-neutral-400 sm:text-lg lg:mx-0 [animation-delay:100ms]">
-              I&apos;m <span className="text-neutral-200">Sangani Harsh</span> — a Frontend
-              Web Developer helping teams ship reliable, production-ready products that load
-              fast and scale well.
+              <span className="text-left">{hero.badge}</span>
             </p>
 
-            {/* Tech stack — instant credibility for scanning clients */}
-            <div className="mt-8 flex animate-fade-up flex-wrap items-center justify-center gap-2 lg:justify-start [animation-delay:120ms]">
-              {TECH.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-full border border-ink-700 bg-ink-900/60 px-3 py-1 font-mono text-xs text-neutral-300"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
+            <h1 className="animate-fade-up text-[2rem] font-semibold leading-[1.12] tracking-tight text-white xs:text-[2.35rem] sm:text-5xl sm:leading-[1.08] lg:text-[3.4rem]">
+              {hero.headline.lead}{" "}
+              <span className="bg-gradient-to-br from-accent to-accent-soft bg-clip-text text-transparent">
+                {hero.headline.accent}
+              </span>
+            </h1>
+
+            <p className="mx-auto mt-6 max-w-xl animate-fade-up text-[15px] leading-relaxed text-neutral-400 sm:text-lg lg:mx-0 [animation-delay:100ms]">
+              {hero.supporting}
+            </p>
 
             {/* CTAs */}
-            <div className="mt-10 flex animate-fade-up flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start [animation-delay:200ms]">
-              <Link href="/#work" className="btn-primary w-full sm:w-auto">
-                View My Work <ArrowRight className="h-4 w-4" />
+            <div className="mt-9 flex animate-fade-up flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start [animation-delay:180ms]">
+              <Link href={hero.primaryCta.href} className="btn-primary btn-lg nudge w-full sm:w-auto">
+                {hero.primaryCta.label} <ArrowRight className="h-4 w-4" />
               </Link>
-              <a href={site.socials.email} className="btn-outline w-full sm:w-auto">
-                <MailIcon className="h-4 w-4" /> Get in Touch
-              </a>
+              <Link href={hero.secondaryCta.href} className="btn-outline btn-lg nudge w-full sm:w-auto">
+                {hero.secondaryCta.label} <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
 
-            {/* Meta + socials */}
-            <div className="mt-8 flex animate-fade-up flex-col items-center gap-5 sm:flex-row sm:justify-center lg:justify-start [animation-delay:230ms]">
-              <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-neutral-400">
-                <span className="inline-flex items-center gap-1.5 font-mono text-accent">
-                  <CheckIcon className="h-3.5 w-3.5" /> {site.experience}
-                </span>
-                <span className="hidden h-4 w-px bg-ink-700 sm:block" />
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPinIcon className="h-4 w-4" /> {site.locationShort}
-                </span>
-              </div>
-              <span className="hidden h-5 w-px bg-ink-700 sm:block" />
+            {/* Credibility row — three facts, no invented numbers. */}
+            <ul className="mt-9 flex animate-fade-up flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[13px] text-neutral-400 lg:justify-start [animation-delay:220ms]">
+              {hero.meta.map((item, i) => (
+                <li key={item} className="flex items-center gap-3">
+                  {i > 0 && (
+                    <span aria-hidden="true" className="h-3.5 w-px bg-ink-600" />
+                  )}
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-7 flex animate-fade-up flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start [animation-delay:260ms]">
               <SocialLinks />
+              <span aria-hidden="true" className="hidden h-5 w-px bg-ink-700 sm:block" />
+              <p className="inline-flex items-center gap-1.5 text-[13px] text-neutral-500">
+                <MapPinIcon className="h-4 w-4" aria-hidden="true" /> {site.locationShort}
+              </p>
             </div>
           </div>
 
-          {/* ---------- Right: code editor window ---------- */}
-          <div className="relative animate-fade-up [animation-delay:150ms]">
-            {/* Glow behind the window */}
-            <div className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-accent/10 blur-3xl" />
+          {/* ---------- Right: idea → ship pipeline ---------- */}
+          <div className="relative animate-fade-up [animation-delay:140ms]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-accent/[0.07] blur-3xl"
+            />
 
-            <div className="relative overflow-hidden rounded-2xl border border-ink-700/70 bg-[#0d1117] shadow-2xl shadow-black/40">
-              {/* Title bar */}
-              <div className="flex items-center gap-2 border-b border-white/5 bg-white/[0.02] px-4 py-3">
-                <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
-                <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
-                <span className="h-3 w-3 rounded-full bg-[#28c840]" />
-                <span className="ml-3 font-mono text-xs text-neutral-500">app/page.tsx</span>
+            <div className="card relative overflow-hidden">
+              {/* Panel header */}
+              <div className="flex items-center gap-2 border-b border-ink-700/60 bg-ink-850/60 px-4 py-3 sm:px-5">
+                <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-ink-600" />
+                <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-ink-600" />
+                <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-ink-600" />
+                <span className="ml-2 font-mono text-[11px] tracking-wide text-neutral-500">
+                  how-i-work.ts
+                </span>
               </div>
 
-              {/* Code body */}
-              <pre className="overflow-x-auto p-4 font-mono text-[10.5px] leading-relaxed xs:text-[11.5px] sm:p-5 sm:text-[13px]">
-                <code className="grid">
-                  <Line n="1">
-                    <T c="#6b7280">// Fast by default — SSR + smart caching</T>
-                  </Line>
-                  <Line n="2">
-                    <T c="#f472b6">export const</T>
-                    <T c="#e6edf3"> metadata </T>
-                    <T c="#f472b6">= </T>
-                    <T c="#e6edf3">{"{"}</T>
-                  </Line>
-                  <Line n="3">
-                    <T c="#7dd3fc">{"  title"}</T>
-                    <T c="#e6edf3">: </T>
-                    <T c="#34d399">&quot;Fast. SEO-ready. Shipped.&quot;</T>
-                    <T c="#e6edf3">,</T>
-                  </Line>
-                  <Line n="4">
-                    <T c="#e6edf3">{"};"}</T>
-                  </Line>
-                  <Line n="5">{" "}</Line>
-                  <Line n="6">
-                    <T c="#f472b6">export default async function</T>
-                    <T c="#d2a8ff"> Page</T>
-                    <T c="#e6edf3">() {"{"}</T>
-                  </Line>
-                  <Line n="7">
-                    <T c="#f472b6">{"  const"}</T>
-                    <T c="#e6edf3"> data </T>
-                    <T c="#f472b6">= </T>
-                    <T c="#f472b6">await</T>
-                    <T c="#d2a8ff"> getProjects</T>
-                    <T c="#e6edf3">();</T>
-                  </Line>
-                  <Line n="8">
-                    <T c="#f472b6">{"  return "}</T>
-                    <T c="#e6edf3">&lt;</T>
-                    <T c="#7ee787">Portfolio</T>
-                    <T c="#79c0ff"> data</T>
-                    <T c="#e6edf3">={"{"}data{"}"} /&gt;;</T>
-                  </Line>
-                  <Line n="9">
-                    <T c="#e6edf3">{"}"}</T>
-                  </Line>
-                </code>
-              </pre>
-
-              {/* Capability chips */}
-              <div className="flex flex-wrap gap-2 border-t border-white/5 bg-white/[0.02] px-4 py-3 sm:px-5 sm:py-4">
-                {CAPS.map((cap) => (
-                  <span
-                    key={cap}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent/10 px-2.5 py-1 font-mono text-[11px] text-accent"
+              {/* The motif: idea → design → build → ship */}
+              <div className="relative px-5 py-6 sm:px-7 sm:py-8">
+                {/* Spine connecting the four stages */}
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-9 left-[calc(1.25rem+5px)] top-9 w-px bg-gradient-to-b from-accent/40 via-ink-600 to-transparent sm:left-[calc(1.75rem+5px)]"
+                />
+                <ol>
+                {stages.map((stage, i) => (
+                  <li
+                    key={stage.key}
+                    className="relative flex items-start gap-4 py-2.5 sm:gap-5"
+                    style={{ "--stage-delay": `${i * 1500}ms` }}
                   >
-                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                    {cap}
+                    <span
+                      aria-hidden="true"
+                      className="stage-dot mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-ink-600"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <span className="stage-chip inline-flex rounded-md border border-ink-700 px-2.5 py-1 font-mono text-[11px] font-semibold tracking-[0.18em] text-neutral-500">
+                        {stage.label}
+                      </span>
+                      <p className="mt-1.5 text-sm text-neutral-400">{stage.caption}</p>
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 shrink-0 font-mono text-[11px] text-neutral-700"
+                    >
+                      0{i + 1}
+                    </span>
+                  </li>
+                ))}
+                </ol>
+              </div>
+
+              {/* Stack strip */}
+              <div className="flex flex-wrap gap-1.5 border-t border-ink-700/60 bg-ink-850/40 px-5 py-4 sm:px-7">
+                {STACK.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full border border-ink-700 bg-ink-900/60 px-2.5 py-1 font-mono text-[11px] text-neutral-400"
+                  >
+                    {tech}
                   </span>
                 ))}
               </div>
@@ -160,19 +147,4 @@ export default function Hero() {
       </div>
     </section>
   );
-}
-
-// One line of the fake editor, with a muted line number.
-function Line({ n, children }) {
-  return (
-    <span className="grid grid-cols-[1.25rem_1fr] gap-3 sm:grid-cols-[1.5rem_1fr] sm:gap-4">
-      <span className="select-none text-right text-neutral-600">{n}</span>
-      <span className="whitespace-pre">{children}</span>
-    </span>
-  );
-}
-
-// A coloured syntax token.
-function T({ c, children }) {
-  return <span style={{ color: c }}>{children}</span>;
 }

@@ -25,6 +25,8 @@ html.dark {
   --accent: 56 189 248;
   --accent-soft: 165 227 253;
   --accent-muted: 12 74 110;
+  /* Secondary hue, used sparingly for per-project identity. */
+  --accent-alt: 167 139 250;
 
   /* Text ramp */
   --text-strong: 255 255 255;
@@ -35,19 +37,22 @@ html.dark {
   --shadow-color: 0 0 0;
   --grid-line: 255 255 255;
   --grid-alpha: 0.035;
+  --hairline: 255 255 255;
+  --hairline-alpha: 0.08;
 }
 
 html.light {
-  --ink-950: 248 250 252;
+  --ink-950: 250 251 253;
   --ink-900: 255 255 255;
-  --ink-850: 241 245 249;
-  --ink-800: 233 238 245;
-  --ink-700: 226 232 240;
-  --ink-600: 203 213 225;
+  --ink-850: 244 247 250;
+  --ink-800: 236 240 246;
+  --ink-700: 224 230 239;
+  --ink-600: 198 208 222;
 
   --accent: 2 132 199;
-  --accent-soft: 56 189 248;
+  --accent-soft: 14 165 233;
   --accent-muted: 186 230 253;
+  --accent-alt: 109 40 217;
 
   --text-strong: 15 23 42;
   --text-base: 51 65 85;
@@ -56,7 +61,9 @@ html.light {
 
   --shadow-color: 15 23 42;
   --grid-line: 15 23 42;
-  --grid-alpha: 0.05;
+  --grid-alpha: 0.045;
+  --hairline: 15 23 42;
+  --hairline-alpha: 0.09;
 }
 
 html {
@@ -91,6 +98,15 @@ body {
 ::selection {
   background: rgb(var(--accent) / 0.25);
   color: rgb(var(--text-strong));
+}
+
+/* A single, consistent focus treatment for every interactive element that
+   doesn't define its own. Keyboard users get a visible ring; mouse users
+   don't get a stray outline. */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 /* Custom scrollbar (subtle, developer-focused) */
@@ -133,9 +149,14 @@ html {
     @apply mx-auto w-full max-w-content px-5 sm:px-6 lg:px-8;
   }
 
-  /* Section eyebrow label */
+  /* Section eyebrow — the small rule before the label is the recurring
+     structural motif that ties sections together. */
   .eyebrow {
-    @apply mb-4 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-accent;
+    @apply mb-4 inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-accent;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-6 bg-accent/60;
   }
 
   .card {
@@ -163,10 +184,28 @@ html {
     @apply btn hover:bg-ink-800 hover:text-accent;
     color: rgb(var(--text-muted));
   }
+  .btn-lg {
+    @apply min-h-12 px-6 py-3 text-[15px];
+  }
 
   .tag {
     @apply inline-flex max-w-full items-center break-words rounded-full border border-ink-700 bg-ink-850 px-3 py-1 font-mono text-xs;
     color: rgb(var(--text-muted));
+  }
+
+  /* Section heading — one scale used everywhere, so no section shouts
+     louder than another without a reason. */
+  .h-section {
+    @apply text-[1.6rem] font-semibold leading-[1.15] tracking-tight text-white xs:text-3xl sm:text-4xl;
+  }
+
+  /* Arrow inside a link nudges forward on hover — the site's one repeated
+     micro-interaction, applied to CTAs rather than to everything. */
+  .nudge :is(svg) {
+    @apply transition-transform duration-200;
+  }
+  .nudge:hover :is(svg) {
+    @apply translate-x-0.5;
   }
 }
 
@@ -181,6 +220,19 @@ html.light .btn-primary {
     linear-gradient(to right, rgb(var(--grid-line) / var(--grid-alpha)) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(var(--grid-line) / var(--grid-alpha)) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+/* Hairline separator that reads correctly in both themes. */
+.hairline {
+  border-color: rgb(var(--hairline) / var(--hairline-alpha));
+}
+
+/* Skip link — visible only once focused. */
+.skip-link {
+  @apply fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-ink-950 transition-transform;
+}
+.skip-link:focus {
+  @apply translate-y-0;
 }
 
 /* ============================================================
@@ -205,5 +257,63 @@ html.light .btn-primary {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ============================================================
+   Hero pipeline — the idea → design → build → ship motif.
+   Pure CSS: one keyframe per stage, offset by delay. No JS, no
+   library, and it stops dead under reduced-motion.
+   ============================================================ */
+@keyframes stage-pulse {
+  0%,
+  12% {
+    border-color: rgb(var(--accent) / 0.55);
+    background-color: rgb(var(--accent) / 0.1);
+    color: rgb(var(--accent));
+  }
+  38%,
+  100% {
+    border-color: rgb(var(--ink-700));
+    background-color: transparent;
+    color: rgb(var(--text-faint));
+  }
+}
+
+@keyframes stage-dot {
+  0%,
+  12% {
+    background-color: rgb(var(--accent));
+    box-shadow: 0 0 0 4px rgb(var(--accent) / 0.15);
+  }
+  38%,
+  100% {
+    background-color: rgb(var(--ink-600));
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.stage-chip {
+  animation: stage-pulse 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: var(--stage-delay, 0ms);
+}
+
+.stage-dot {
+  animation: stage-dot 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: var(--stage-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-chip,
+  .stage-dot {
+    animation: none !important;
+  }
+  .stage-dot {
+    background-color: rgb(var(--accent) / 0.7);
+  }
+  /* Without the pulse, show every stage as active rather than inert. */
+  .stage-chip {
+    border-color: rgb(var(--accent) / 0.4);
+    color: rgb(var(--accent));
   }
 }

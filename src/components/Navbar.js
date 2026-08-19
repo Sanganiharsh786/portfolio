@@ -1,14 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { site } from "@/data/config";
 import ThemeToggle from "./ThemeToggle";
-import { LinkedInIcon } from "./Icons";
+import { ArrowRight } from "./Icons";
 
 const navItems = [
+  { label: "Home", href: "/#home" },
   { label: "About", href: "/#about" },
-  { label: "Skills", href: "/#skills" },
   { label: "Work", href: "/#work" },
   { label: "Services", href: "/#services" },
   { label: "Experience", href: "/#experience" },
@@ -21,6 +21,8 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
+  const panelRef = useRef(null);
+  const toggleRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -67,10 +69,43 @@ export default function Navbar() {
     };
   }, []);
 
-  // While the mobile menu is open: lock the page behind it and allow Escape.
+  const closeMenu = useCallback(() => {
+    setOpen(false);
+    // Send focus back to the control that opened the panel, or the keyboard
+    // user is dropped at the top of the document with no context.
+    toggleRef.current?.focus();
+  }, []);
+
+  // While the mobile menu is open: lock the page behind it, keep Tab inside
+  // the panel, and allow Escape to dismiss.
   useEffect(() => {
     if (!open) return;
-    const onKey = (e) => e.key === "Escape" && setOpen(false);
+
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeMenu();
+        return;
+      }
+      if (e.key !== "Tab") return;
+
+      const focusables = panelRef.current?.querySelectorAll(
+        'a[href], button:not([disabled])'
+      );
+      if (!focusables?.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const activeEl = document.activeElement;
+
+      if (e.shiftKey && (activeEl === first || activeEl === toggleRef.current)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && activeEl === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
@@ -78,7 +113,7 @@ export default function Navbar() {
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [open, closeMenu]);
 
   // Resizing up to the desktop layout should not leave the menu stuck open.
   useEffect(() => {
@@ -91,33 +126,40 @@ export default function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "border-b border-ink-700/70 bg-ink-950/80 backdrop-blur-md"
+        scrolled || open
+          ? "border-b border-ink-700/70 bg-ink-950/85 backdrop-blur-md"
           : "border-b border-transparent"
       }`}
     >
-      <nav className="container-content flex h-16 items-center justify-between">
-        <Link href="/" className="group flex items-center gap-2 font-mono text-sm text-white">
-          <span className="text-accent">{"</>"}</span>
-          <span className="font-semibold tracking-tight">{site.shortName}</span>
+      <nav aria-label="Main" className="container-content flex h-16 items-center justify-between gap-4">
+        <Link
+          href="/"
+          className="group flex shrink-0 items-center gap-2.5 text-sm text-white"
+          aria-label={`${site.name} — home`}
+        >
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-accent/30 bg-accent/10 font-mono text-[13px] font-semibold text-accent transition-colors group-hover:bg-accent/20">
+            HS
+          </span>
+          <span className="hidden font-semibold tracking-tight xs:inline">{site.name}</span>
         </Link>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-0.5 lg:flex">
           {navItems.map((item) => {
             const isActive = active === item.href.split("#")[1];
             return (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  aria-current={isActive ? "true" : undefined}
+                  aria-current={isActive ? "page" : undefined}
                   className={`relative rounded-full px-3.5 py-2 text-sm transition-colors ${
-                    isActive ? "text-accent" : "text-neutral-400 hover:text-white"
+                    isActive ? "text-white" : "text-neutral-400 hover:text-white"
                   }`}
                 >
                   {item.label}
                   <span
-                    className={`absolute inset-x-3.5 -bottom-0.5 h-px bg-accent transition-opacity duration-200 ${
-                      isActive ? "opacity-100" : "opacity-0"
+                    aria-hidden="true"
+                    className={`absolute inset-x-3.5 bottom-1 h-px bg-accent transition-all duration-300 ${
+                      isActive ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
                     }`}
                   />
                 </Link>
@@ -128,83 +170,74 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-2 lg:flex">
           <ThemeToggle />
-          <a
-            href={site.socials.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn profile"
-            title="LinkedIn"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-ink-700 text-neutral-400 transition-colors hover:border-accent/50 hover:text-accent"
-          >
-            <LinkedInIcon className="h-[18px] w-[18px]" />
-          </a>
-          <a href={site.socials.email} className="btn-primary">
-            Hire Me
-          </a>
+          <Link href="/#contact" className="btn-primary nudge">
+            Let&apos;s Talk <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
 
         {/* Mobile controls */}
         <div className="flex items-center gap-2 lg:hidden">
           <ThemeToggle />
           <button
-            onClick={() => setOpen((v) => !v)}
-            aria-label="Toggle menu"
+            ref={toggleRef}
+            type="button"
+            onClick={() => (open ? closeMenu() : setOpen(true))}
+            aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
+            aria-controls="mobile-menu"
             className="flex h-10 w-10 items-center justify-center rounded-full border border-ink-700 text-neutral-300"
           >
-          <div className="space-y-1.5">
-            <span
-              className={`block h-0.5 w-5 bg-current transition-transform ${open ? "translate-y-2 rotate-45" : ""}`}
-            />
-            <span className={`block h-0.5 w-5 bg-current transition-opacity ${open ? "opacity-0" : ""}`} />
-            <span
-              className={`block h-0.5 w-5 bg-current transition-transform ${open ? "-translate-y-2 -rotate-45" : ""}`}
-            />
-          </div>
+            <span className="flex flex-col gap-1.5" aria-hidden="true">
+              <span
+                className={`block h-0.5 w-5 bg-current transition-transform duration-200 ${open ? "translate-y-2 rotate-45" : ""}`}
+              />
+              <span className={`block h-0.5 w-5 bg-current transition-opacity duration-200 ${open ? "opacity-0" : ""}`} />
+              <span
+                className={`block h-0.5 w-5 bg-current transition-transform duration-200 ${open ? "-translate-y-2 -rotate-45" : ""}`}
+              />
+            </span>
           </button>
         </div>
       </nav>
 
       {/* Mobile menu */}
       {open && (
-        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-ink-700/70 bg-ink-950/95 backdrop-blur-md lg:hidden">
-          <ul className="container-content flex flex-col py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-            {navItems.map((item) => {
+        <div
+          id="mobile-menu"
+          ref={panelRef}
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-ink-700/70 bg-ink-950/95 backdrop-blur-md lg:hidden"
+        >
+          <ul className="container-content flex flex-col py-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+            {navItems.map((item, i) => {
               const isActive = active === item.href.split("#")[1];
               return (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    aria-current={isActive ? "true" : undefined}
-                    className={`block rounded-lg px-3 py-3 text-sm transition-colors ${
+                    aria-current={isActive ? "page" : undefined}
+                    className={`flex items-center gap-3 rounded-lg px-3 py-3.5 text-[15px] transition-colors ${
                       isActive
-                        ? "bg-ink-800 text-accent"
-                        : "text-neutral-300 hover:bg-ink-800 hover:text-white"
+                        ? "bg-ink-850 text-accent"
+                        : "text-neutral-300 hover:bg-ink-850 hover:text-white"
                     }`}
                   >
+                    <span className="font-mono text-[11px] text-neutral-600">
+                      0{i + 1}
+                    </span>
                     {item.label}
                   </Link>
                 </li>
               );
             })}
-            <li className="mt-2 flex flex-col gap-2">
-              <a
-                href={site.socials.email}
+            <li className="mt-3">
+              <Link
+                href="/#contact"
                 onClick={() => setOpen(false)}
                 className="btn-primary w-full"
               >
-                Hire Me
-              </a>
-              <a
-                href={site.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setOpen(false)}
-                className="btn-outline w-full"
-              >
-                <LinkedInIcon className="h-4 w-4" /> Connect on LinkedIn
-              </a>
+                Let&apos;s Talk <ArrowRight className="h-4 w-4" />
+              </Link>
             </li>
           </ul>
         </div>

@@ -1,91 +1,72 @@
 import Link from "next/link";
-import { GitHubIcon, ExternalIcon, ArrowRight } from "./Icons";
+import ProjectPreview from "./ProjectPreview";
+import { ArrowRight, ExternalIcon, GitHubIcon } from "./Icons";
 
-// Renders a screenshot if provided, otherwise a clearly-labeled placeholder.
-function ProjectThumb({ project }) {
-  const hasImage = project.images && project.images.length > 0;
-  if (hasImage) {
-    return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        src={project.images[0]}
-        alt={`${project.title} screenshot`}
-        className="h-full w-full object-cover"
-      />
-    );
-  }
-  return (
-    <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-grid text-center">
-      <span className="font-mono text-xs uppercase tracking-widest text-neutral-600">
-        Screenshot placeholder
-      </span>
-      <span className="text-[11px] text-neutral-700">Add an image in data/projects.js</span>
-    </div>
-  );
-}
-
+/** Supporting project — condensed to the summary plus the top contributions. */
 export default function ProjectCard({ project }) {
-  const { id, title, category, description, role, technologies, github, liveDemo, isExample } = project;
-
   return (
     <article className="card group flex flex-col overflow-hidden transition-colors duration-300 hover:border-ink-600">
-      {/* Thumb */}
-      <div className="relative aspect-[16/10] overflow-hidden border-b border-ink-700/70 bg-ink-850">
-        <ProjectThumb project={project} />
-        {isExample && (
-          <span className="absolute left-3 top-3 rounded-full border border-accent/30 bg-ink-950/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-accent backdrop-blur">
-            Example Project
-          </span>
-        )}
+      <div className="relative aspect-[16/10] overflow-hidden border-b border-ink-700/60">
+        <ProjectPreview project={project} />
       </div>
 
-      {/* Body */}
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-          <span className="font-mono text-xs text-neutral-500">{category}</span>
-          <span className="font-mono text-xs text-neutral-600">{role}</span>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-neutral-500">
+          <span>{project.category}</span>
+          <span aria-hidden="true" className="h-3 w-px bg-ink-600" />
+          <span>{project.year}</span>
         </div>
 
-        <h3 className="text-lg font-semibold text-white">
-          <Link href={`/projects/${id}`} className="transition-colors hover:text-accent">
-            {title}
+        <h3 className="mt-2.5 text-xl font-semibold tracking-tight text-white">
+          <Link href={`/projects/${project.id}`} className="transition-colors hover:text-accent">
+            {project.title}
           </Link>
         </h3>
+        <p className="mt-1 text-sm text-neutral-500">{project.tagline}</p>
 
-        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-neutral-400">{description}</p>
+        <p className="mt-4 text-[15px] leading-relaxed text-neutral-400">{project.summary}</p>
 
-        {/* Tech */}
-        <ul className="mt-4 flex flex-wrap gap-1.5">
-          {technologies.slice(0, 6).map((t) => (
-            <li key={t} className="tag">
-              {t}
+        <ul className="mt-5 space-y-2">
+          {project.contribution.slice(0, 3).map((item) => (
+            <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-neutral-400">
+              <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent" />
+              <span>{item}</span>
             </li>
           ))}
         </ul>
 
-        {/* Actions */}
+        <ul className="mt-5 flex flex-wrap gap-1.5">
+          {project.technologies.map((tech) => (
+            <li key={tech} className="tag">
+              {tech}
+            </li>
+          ))}
+        </ul>
+
         <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-ink-700/60 pt-5">
-          <Link href={`/projects/${id}`} className="btn-outline text-sm">
+          <Link href={`/projects/${project.id}`} className="btn-outline nudge text-sm">
             View Case Study <ArrowRight className="h-4 w-4" />
           </Link>
-
-          {/* Buttons only render when a real link exists */}
-          {liveDemo ? (
+          {project.liveDemo && (
             <a
-              href={liveDemo}
+              href={project.liveDemo}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-ghost text-sm"
             >
-              <ExternalIcon className="h-4 w-4" /> Live Project
+              <ExternalIcon className="h-4 w-4" aria-hidden="true" /> Live Site
             </a>
-          ) : null}
-
-          {github ? (
-            <a href={github} target="_blank" rel="noopener noreferrer" className="btn-ghost text-sm">
-              <GitHubIcon className="h-4 w-4" /> GitHub
+          )}
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-ghost text-sm"
+            >
+              <GitHubIcon className="h-4 w-4" aria-hidden="true" /> Source
             </a>
-          ) : null}
+          )}
         </div>
       </div>
     </article>

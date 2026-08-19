@@ -1,87 +1,128 @@
-# Sangani Harsh — Portfolio
+# Harsh Sangani — Portfolio
 
-A premium, modern portfolio for a Frontend Web Developer, built with **Next.js (App Router)**, **React**, **JavaScript**, and **Tailwind CSS**.
+Portfolio for a Software Engineer specializing in **React, Next.js and TypeScript**.
+Built with Next.js (App Router), React and Tailwind CSS. No animation libraries,
+no 3D, no icon package — everything is CSS and inline SVG.
 
 ## Getting started
 
 ```bash
 npm install
-npm run dev
+npm run dev     # http://localhost:3000
 ```
-
-Open http://localhost:3000.
-
-Build for production:
 
 ```bash
-npm run build
+npm run build   # production build
 npm start
+npm run lint
 ```
 
-## ✏️ Where to edit your content
+## Where the content lives
 
-Everything you'll want to change lives in two files — no need to touch components.
+Everything the site says comes from two files. You should rarely need to touch
+a component to change copy.
 
 | What | File |
 |------|------|
-| Name, title, bio, email, **social links** (LinkedIn / Upwork), skills, services, experience, process | [`src/data/config.js`](src/data/config.js) |
-| The 4 projects + full case studies | [`src/data/projects.js`](src/data/projects.js) |
+| Name, positioning, hero copy, services, why-work-with-me, process, skills, experience, craft, testimonials | [`src/data/config.js`](src/data/config.js) |
+| Projects and their case studies | [`src/data/projects.js`](src/data/projects.js) |
 
-### Add your real links
-Open `src/data/config.js` → `socials` and replace the `"#"` placeholders:
+### The one rule for these files
+
+**Only put things there that are true.** No invented clients, user counts,
+revenue, ratings or performance metrics. Sections that have no real content
+(testimonials, draft projects) are built to render *nothing* rather than
+render a placeholder.
+
+## Projects
+
+`src/data/projects.js` drives both the Selected Work section and the
+`/projects/<id>` case-study pages.
+
+- `featured: true` — renders as the large hero project with the full
+  problem → solution → contribution story inline. Exactly one project should
+  have it.
+- `draft: true` — **not rendered anywhere.** Three drafts ship with the repo
+  (government platform, cloud security scanner, trading/backtesting app) as
+  scaffolding. Fill in every `TODO`, delete the `draft` flag, and the project
+  appears in Selected Work with its own case-study page and sitemap entry.
+- `images: []` — with no screenshot, a designed cover plate is rendered
+  instead: the live domain as the hero element over a tinted gradient. It's
+  deliberately *not* a mock interface — a fake wireframe reads as a broken
+  loading state. **Real screenshots are still the biggest available upgrade to
+  this section**: drop them in `public/screenshots/` and list the paths.
+- `accent: "sky" | "violet"` — tints the cover plate so projects are
+  distinguishable at a glance.
+
+## Testimonials
+
+`testimonials` in `src/data/config.js` is intentionally an empty array, so the
+section doesn't render. Add a real entry and it appears automatically:
 
 ```js
-socials: {
-  github: "https://github.com/sanganiharsh786",
-  linkedin: "https://linkedin.com/in/your-handle", // ← ADD
-  upwork:   "https://upwork.com/freelancers/your-id", // ← ADD
-  email:    "mailto:sanganihrash786@gmail.com",
-},
+export const testimonials = [
+  { quote: "…", name: "…", role: "…", company: "…", link: "" },
+];
 ```
 
-## 🗂️ Replacing the example projects
+## Contact form
 
-> The 4 projects shipped are clearly labeled **Example Project** and are **not** presented as real client work. Replace them anytime.
+`POST /api/contact` runs server-side only. Behaviour depends on configuration:
 
-In `src/data/projects.js`, for each project:
+| State | What happens |
+|-------|--------------|
+| `RESEND_API_KEY` set | The message is delivered by email and the form shows success. |
+| Key missing | The form says it isn't connected and offers a **prefilled mailto** so the message still reaches you. |
+| Delivery fails | Same honest error + mailto fallback. |
 
-1. Edit `title`, `category`, `description`, `role`, `technologies`.
-2. Set `isExample: false` → the "Example Project" badge disappears automatically.
-3. Add `github` and `liveDemo` URLs. **Leave them as `""` to hide that button** (no broken links).
-4. Add screenshots: drop images in `public/` (e.g. `public/screenshots/shot1.png`) and reference them:
-   ```js
-   images: ["/screenshots/shot1.png", "/screenshots/shot2.png"],
-   ```
-   An empty `images: []` shows a labeled placeholder instead.
-5. Fill in the `caseStudy` sections — these render on `/projects/<id>`.
+It never reports a success that didn't happen. See [`.env.example`](.env.example)
+for setup. The API key is read from the environment and never reaches the browser.
+
+The form also validates server-side, escapes all input before templating it into
+the email, and includes a honeypot field for bots.
 
 ## SEO
 
-- Metadata, Open Graph, favicon → `src/app/layout.js`
-- Sitemap → `src/app/sitemap.js` · Robots → `src/app/robots.js`
-- **Set your real domain**: replace `https://your-domain.com` in `layout.js`, `sitemap.js`, `robots.js`, and `public/robots.txt`.
+- Metadata, Open Graph, Twitter card and JSON-LD `Person` schema → `src/app/layout.js`
+- Social share image is generated at build time → `src/app/opengraph-image.js`
+- Sitemap → `src/app/sitemap.js` · robots → `src/app/robots.js`
+- **The deployed URL lives in one place**: `siteUrl` in `src/data/config.js`.
+  Change it there and metadata, canonicals, sitemap and robots all follow.
 
-## Deploy
+## The globe (Remote section)
 
-Works out of the box on **Vercel** (recommended for Next.js): push to GitHub, import the repo, deploy.
+`Globe3D` renders the auto-rotating dotted world globe with `globe.gl` +
+`three`, recolouring itself when the theme is toggled. It requires
+`public/data/countries.geojson` — without that file the globe renders empty.
 
-## Notes
+## Accessibility & motion
 
-- No fake statistics, testimonials, reviews, Upwork earnings, or Job Success Score are included — add real numbers only when you have them.
-- Dark, developer-focused theme. Fully responsive (mobile → desktop). Respects `prefers-reduced-motion`.
+- Skip link, semantic landmarks, one `<h1>` per page and ordered headings
+- Keyboard-operable nav with a focus trap in the mobile menu and focus returned
+  to the toggle on close
+- Visible focus ring on every interactive element
+- All decorative graphics are `aria-hidden`
+- `prefers-reduced-motion` disables the reveal animations and the hero pipeline
 
 ## Structure
 
 ```
 src/
   app/
-    layout.js            # <head>, SEO, fonts
-    page.js              # home (assembles all sections)
-    projects/[id]/page.js# case study page
+    layout.js              # SEO, fonts, theme bootstrap, JSON-LD
+    page.js                # home — assembles the sections in conversion order
+    opengraph-image.js     # generated OG/Twitter image
+    projects/[id]/page.js  # case study (statically generated per project)
+    api/contact/route.js   # contact form delivery (server only)
     sitemap.js  robots.js
-  components/            # Navbar, Hero, About, Skills, Projects, ProjectCard,
-                        # Services, Experience, Process, UpworkCTA, Contact, Footer …
+  components/              # one file per section, plus shared primitives
   data/
-    config.js            # ← your info
-    projects.js          # ← your projects
+    config.js              # ← your info
+    projects.js            # ← your projects
 ```
+
+## Deploy
+
+Push to GitHub and import on Vercel. Add `RESEND_API_KEY` (and optionally
+`CONTACT_TO_EMAIL` / `CONTACT_FROM_EMAIL`) in the project's environment
+variables if you want the contact form to deliver email.

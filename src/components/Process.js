@@ -2,26 +2,47 @@ import Section from "./Section";
 import Reveal from "./Reveal";
 import { process } from "@/data/config";
 
-export default function Process() {
+/**
+ * How I Work — the idea → design → build → ship motif from the hero,
+ * expanded. The connecting rule is the same visual device.
+ */
+export default function Process({ className = "" }) {
   return (
     <Section
+      className={className}
       id="process"
-      eyebrow="Process"
-      title="How I work"
-      intro="A simple, reliable process for turning requirements into production-ready interfaces."
+      eyebrow="How I Work"
+      title="Idea → interface → product"
+      intro="The same four steps on every project, whether it's a one-week feature or a full build."
     >
-      <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-        {process.map((step, i) => (
-          <Reveal key={step.no} delay={(i % 3) * 80}>
-            <div className="card group relative h-full p-6 transition-colors duration-300 hover:border-accent/40">
-              <span className="font-mono text-4xl font-semibold text-ink-700 transition-colors duration-300 group-hover:text-accent">
-                {step.no}
-              </span>
-              <h3 className="mt-3 text-base font-semibold text-white">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-400">{step.desc}</p>
-            </div>
-          </Reveal>
-        ))}
+      <div className="relative">
+        {/* The rule that ties the four steps together on wide screens. */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-[3.85rem] hidden h-px bg-gradient-to-r from-accent/50 via-ink-700 to-transparent lg:block"
+        />
+        <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          {process.map((step, i) => (
+            <Reveal key={step.no} delay={i * 80} as="li" className="relative">
+              <div className="card h-full p-6 transition-colors duration-300 hover:border-accent/40">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-mono text-[11px] font-semibold tracking-[0.18em] text-accent">
+                    {step.stage}
+                  </span>
+                  <span className="font-mono text-sm text-neutral-700">{step.no}</span>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="mt-4 block h-2.5 w-2.5 rounded-full bg-accent/70 ring-4 ring-ink-950"
+                />
+                <h3 className="mt-4 text-base font-semibold tracking-tight text-white">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-neutral-400">{step.desc}</p>
+              </div>
+            </Reveal>
+          ))}
+        </ol>
       </div>
     </Section>
   );

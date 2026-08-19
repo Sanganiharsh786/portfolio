@@ -16,14 +16,6 @@ export function LinkedInIcon(props) {
   );
 }
 
-export function UpworkIcon(props) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
-      <path d="M18.56 8.02c-1.63 0-2.98.7-4.02 1.86-.5-1.5-1.4-3.14-3.3-3.14-2.53 0-3.75 2.62-4.34 4.5a30.9 30.9 0 0 0-.36-2.8H3.5v6.34c0 1.5-.68 2.62-2.06 2.62l-.02 2.66c3.4 0 4.72-2.34 4.72-5.28v-.7c.4 1.36 1.28 3.06 3.02 3.06 1.86 0 2.9-1.7 3.5-3.36.16.32.86 1.36.86 1.36-.34 1.4-.86 3.6-2.86 6.28h3.02c1.4-2.14 2.16-4.1 2.5-5.36a4.98 4.98 0 0 0 2.4.6c2.72 0 4.92-2.24 4.92-5.02 0-2.77-2.2-5.02-4.94-5.02Zm0 7.34c-.98 0-1.86-.42-2.56-1.1l.24-.94.01-.04c.22-1.2.86-2.6 2.31-2.6 1.09 0 1.98.9 1.98 2.02 0 1.5-1 2.66-1.98 2.66Z" />
-    </svg>
-  );
-}
-
 export function MailIcon(props) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
@@ -74,16 +66,6 @@ export function MapPinIcon(props) {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
       <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" />
       <circle cx="12" cy="10" r="2.5" />
-    </svg>
-  );
-}
-
-export function BriefcaseIcon(props) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
-      <rect x="3" y="7" width="18" height="13" rx="2" />
-      <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-      <path d="M3 12h18" />
     </svg>
   );
 }
