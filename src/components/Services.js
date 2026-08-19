@@ -35,6 +35,13 @@ export default function Services({ className = "" }) {
           </Reveal>
         ))}
       </div>
+
+      <Reveal delay={120}>
+        <p className="mt-6 text-center text-sm text-neutral-500 sm:text-left">
+          I work with startups, businesses and product teams that need modern, reliable web
+          experiences — from a single scoped feature to a full build.
+        </p>
+      </Reveal>
     </Section>
   );
 }

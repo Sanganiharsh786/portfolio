@@ -20,13 +20,13 @@ export const site = {
   location: "Ahmedabad, Gujarat, India",
   locationShort: "Ahmedabad, India",
   company: "ThinkNovus Private Limited",
-  email: "sanganihrash786@gmail.com",
+  email: "sanganiharsh786@gmail.com",
   availability: "Available for freelance & full-time opportunities",
 
   socials: {
     github: "https://github.com/sanganiharsh786",
     linkedin: "https://www.linkedin.com/in/harsh-sangani-38334222a/",
-    email: "mailto:sanganihrash786@gmail.com",
+    email: "mailto:sanganiharsh786@gmail.com",
   },
 };
 

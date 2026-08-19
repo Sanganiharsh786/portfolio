@@ -42,8 +42,9 @@ export default function Contact() {
                 </span>
               </h2>
               <p className="mt-5 max-w-md text-[15px] leading-relaxed text-neutral-400 sm:text-base">
-                Have a project, a product idea or a freelance opportunity? Tell me what
-                you&apos;re building and I&apos;ll come back with how I&apos;d approach it.
+                Have a website, SaaS idea or web application you want to build? Tell me what
+                you&apos;re building and I&apos;ll come back with how I&apos;d approach it —
+                architecture, scope and a realistic timeline.
               </p>
             </Reveal>
 

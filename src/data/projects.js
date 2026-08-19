@@ -6,9 +6,8 @@
 //
 // FIELDS
 //   featured   → renders as the large hero project at the top of Selected Work
-//   draft      → NOT rendered anywhere. Scaffolding for you to fill in later.
 //   images     → drop files in /public/screenshots and list the paths here.
-//                An empty array falls back to a generated UI preview.
+//                An empty array falls back to a designed cover plate.
 //
 // Each published project also gets a case-study page at /projects/<id>.
 // ============================================================================
@@ -134,100 +133,6 @@ export const projects = [
         "Frontend Developer. I built the generation workflow, the property-research interface, the purchase and marketing surfaces, and the reusable component layer — integrating throughout with the backend services that do the generation.",
       outcome:
         "The platform is live at sanaldrone.com with the generation, research and purchase flows in production. No usage or business metrics are published for this project, so none are claimed here.",
-    },
-  },
-
-  // ==========================================================================
-  // DRAFTS — not rendered anywhere on the site.
-  //
-  // These are scaffolds for the projects you mentioned but that aren't yet
-  // documented. Fill in every TODO, delete `draft: true`, and the project
-  // appears in Selected Work with its own case-study page automatically.
-  // Nothing here reaches the live site while `draft` is set — that's
-  // deliberate, so no placeholder text can ever ship.
-  // ==========================================================================
-  {
-    id: "government-platform",
-    draft: true,
-    title: "TODO — Government platform",
-    tagline: "TODO — one line on what it does",
-    category: "TODO — e.g. Government / Public Sector",
-    year: "TODO",
-    featured: false,
-    role: "TODO",
-    url: "",
-    liveDemo: "",
-    github: "",
-    images: [],
-    accent: "sky",
-    summary: "TODO",
-    problem: "TODO",
-    solution: "TODO",
-    contribution: [],
-    keyFeatures: [],
-    technologies: [],
-    caseStudy: {
-      challenge: "TODO",
-      approach: "TODO",
-      built: [],
-      myRole: "TODO",
-      outcome: "TODO — measurable outcomes only if they are real.",
-    },
-  },
-  {
-    id: "cloud-security-scanner",
-    draft: true,
-    title: "TODO — Cloud security scanner",
-    tagline: "TODO — one line on what it does",
-    category: "TODO — e.g. Cloud Security / DevTools",
-    year: "TODO",
-    featured: false,
-    role: "TODO",
-    url: "",
-    liveDemo: "",
-    github: "",
-    images: [],
-    accent: "violet",
-    summary: "TODO",
-    problem: "TODO",
-    solution: "TODO",
-    contribution: [],
-    keyFeatures: [],
-    technologies: [],
-    caseStudy: {
-      challenge: "TODO",
-      approach: "TODO",
-      built: [],
-      myRole: "TODO",
-      outcome: "TODO — measurable outcomes only if they are real.",
-    },
-  },
-  {
-    id: "trading-backtesting",
-    draft: true,
-    title: "TODO — Trading / backtesting app",
-    tagline: "TODO — one line on what it does",
-    category: "TODO — e.g. Fintech / Data Visualization",
-    year: "TODO",
-    featured: false,
-    role: "TODO",
-    url: "",
-    liveDemo: "",
-    github: "",
-    images: [],
-    accent: "sky",
-    summary: "TODO",
-    problem: "TODO",
-    solution: "TODO",
-    contribution: [],
-    keyFeatures: [],
-    technologies: [],
-    caseStudy: {
-      challenge: "TODO",
-      approach: "TODO",
-      built: [],
-      myRole: "TODO",
-      outcome: "TODO — measurable outcomes only if they are real.",
     },
   },
 ];
