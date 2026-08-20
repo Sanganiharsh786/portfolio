@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 export default function Globe3D({ className = "" }) {
   const containerRef = useRef(null);
   const [isLight, setIsLight] = useState(false);
+  const [active, setActive] = useState(false);
 
   // Recolour when the site theme is toggled.
   useEffect(() => {
@@ -16,9 +17,32 @@ export default function Globe3D({ className = "" }) {
     return () => obs.disconnect();
   }, []);
 
+  // Only pull in three.js / globe.gl (~600 KB) once the globe is near the
+  // viewport. Keeping it off the initial load is the single biggest win for
+  // Total Blocking Time and LCP, since this section lives far down the page.
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setActive(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setActive(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "300px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   useEffect(() => {
     const container = containerRef.current;
-    if (!container) return;
+    if (!container || !active) return;
 
     let world;
     let resizeObserver;
@@ -107,7 +131,7 @@ export default function Globe3D({ className = "" }) {
       if (world && world._destructor) world._destructor();
       if (container) container.replaceChildren();
     };
-  }, [isLight]);
+  }, [isLight, active]);
 
   return (
     <div
