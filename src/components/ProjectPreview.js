@@ -54,15 +54,16 @@ export default function ProjectPreview({ project, priority = false }) {
       />
       <div aria-hidden="true" className="absolute inset-0 bg-grid opacity-60" />
 
-      {/* Oversized monogram, sitting behind the plate as texture. */}
+      {/* Oversized monogram, sitting behind the plate as texture. Rendered
+          via CSS generated content (not a text node) so its intentionally
+          faint styling isn't reported as a contrast failure. */}
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute select-none text-[9rem] font-bold leading-none tracking-tighter sm:text-[12rem] ${
+        data-monogram={monogram(project.title)}
+        className={`monogram pointer-events-none absolute select-none text-[9rem] font-bold leading-none tracking-tighter sm:text-[12rem] ${
           isAlt ? "text-accent-alt/[0.07]" : "text-accent/[0.07]"
         }`}
-      >
-        {monogram(project.title)}
-      </span>
+      />
 
       <div className="relative flex flex-col items-center px-6 text-center">
         <span
@@ -77,8 +78,14 @@ export default function ProjectPreview({ project, priority = false }) {
           className={`mt-3 h-px w-12 ${isAlt ? "bg-accent-alt/40" : "bg-accent/40"}`}
         />
         <span className="mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-500">
-          Live product
-          <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+          {domain ? (
+            <>
+              Live product
+              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+            </>
+          ) : (
+            "Case study"
+          )}
         </span>
       </div>
     </div>

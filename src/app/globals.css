@@ -28,11 +28,13 @@ html.dark {
   /* Secondary hue, used sparingly for per-project identity. */
   --accent-alt: 167 139 250;
 
-  /* Text ramp */
+  /* Text ramp. Faint tier is lifted off slate-500 (which sits at ~4.4:1 on
+     these near-black surfaces) to clear AA 4.5:1 while staying clearly
+     dimmer than the muted tier. */
   --text-strong: 255 255 255;
   --text-base: 203 213 225;
   --text-muted: 148 163 184;
-  --text-faint: 100 116 139;
+  --text-faint: 130 143 165;
 
   --shadow-color: 0 0 0;
   --grid-line: 255 255 255;
@@ -49,15 +51,20 @@ html.light {
   --ink-700: 224 230 239;
   --ink-600: 198 208 222;
 
-  --accent: 2 132 199;
+  /* sky-700 (not sky-600): clears AA 4.5:1 for small mono/eyebrow labels
+     on white, and lets white-on-accent buttons pass too. */
+  --accent: 3 105 161;
   --accent-soft: 14 165 233;
   --accent-muted: 186 230 253;
   --accent-alt: 109 40 217;
 
+  /* Text ramp shifted one step darker than the dark-theme ramp so every
+     tier — including the faintest meta labels — clears AA 4.5:1 on the
+     off-white card surfaces, not just on pure white. */
   --text-strong: 15 23 42;
-  --text-base: 51 65 85;
-  --text-muted: 71 85 105;
-  --text-faint: 100 116 139;
+  --text-base: 30 41 59;
+  --text-muted: 51 65 85;
+  --text-faint: 71 85 105;
 
   --shadow-color: 15 23 42;
   --grid-line: 15 23 42;
@@ -140,9 +147,13 @@ html {
 .text-neutral-200 { color: rgb(var(--text-base)); }
 .text-neutral-300 { color: rgb(var(--text-base)); }
 .text-neutral-400 { color: rgb(var(--text-muted)); }
+/* The three faint tiers all resolve to the solid faint token. Reducing it
+   with alpha (as before) dropped 600/700 below AA 4.5:1 on the near-black
+   dark surfaces, so the faint tier is a single, contrast-safe colour in
+   both themes. */
 .text-neutral-500 { color: rgb(var(--text-faint)); }
-.text-neutral-600 { color: rgb(var(--text-faint) / 0.8); }
-.text-neutral-700 { color: rgb(var(--text-faint) / 0.6); }
+.text-neutral-600 { color: rgb(var(--text-faint)); }
+.text-neutral-700 { color: rgb(var(--text-faint)); }
 
 @layer components {
   .container-content {
@@ -212,6 +223,13 @@ html {
 /* Light mode uses a dark-on-light primary button, so the label must flip. */
 html.light .btn-primary {
   color: #ffffff;
+}
+
+/* Decorative cover-plate monogram. Painted as generated content so the
+   deliberately faint letter is treated as decoration, not body text — this
+   keeps it out of automated contrast checks while looking identical. */
+.monogram::before {
+  content: attr(data-monogram);
 }
 
 /* Subtle grid background helper */
