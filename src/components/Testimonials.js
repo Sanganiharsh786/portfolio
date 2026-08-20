@@ -19,7 +19,7 @@ export default function Testimonials() {
       <div className="grid gap-6 lg:grid-cols-3">
         {testimonials.map((item, i) => (
           <Reveal key={item.name} delay={i * 80}>
-            <figure className="card flex h-full flex-col p-6 sm:p-7">
+            <figure className="card card-lift flex h-full flex-col p-6 sm:p-7">
               <blockquote className="flex-1 text-[15px] leading-relaxed text-neutral-300">
                 <p>&ldquo;{item.quote}&rdquo;</p>
               </blockquote>

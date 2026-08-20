@@ -33,7 +33,7 @@ export default function ProjectPreview({ project, priority = false }) {
         alt={`${project.title} — interface screenshot`}
         loading={priority ? "eager" : "lazy"}
         decoding="async"
-        className="h-full w-full object-cover object-top"
+        className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
       />
     );
   }

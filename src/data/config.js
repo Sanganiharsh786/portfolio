@@ -23,10 +23,17 @@ export const site = {
   email: "sanganiharsh786@gmail.com",
   availability: "Available for freelance & full-time opportunities",
 
+  // Path to a resume PDF placed in /public (e.g. "/resume.pdf").
+  // Leave empty and every "Download Résumé" button stays hidden.
+  resumeUrl: "",
+
   socials: {
     github: "https://github.com/sanganiharsh786",
     linkedin: "https://www.linkedin.com/in/harsh-sangani-38334222a/",
     email: "mailto:sanganiharsh786@gmail.com",
+    // Full number in international format without "+" (e.g. "919876543210").
+    // Leave empty and the WhatsApp contact channel stays hidden.
+    whatsapp: "",
   },
 };
 
@@ -82,7 +89,7 @@ export const about = {
     { label: "Experience", value: "2.5+ Years" },
     { label: "Company", value: "ThinkNovus Private Limited" },
     { label: "Location", value: "Ahmedabad, India" },
-    { label: "Focus", value: "React · Next.js · TypeScript" },
+    { label: "Focus", value: "React · Next.js · TypeScript · UI Design" },
   ],
 };
 
@@ -177,16 +184,16 @@ export const skillGroups = [
     items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS"],
   },
   {
-    title: "Backend",
-    items: ["Node.js", "Express.js", "REST APIs"],
+    title: "Backend & Data",
+    items: ["Node.js", "Express.js", "REST APIs", "MongoDB", "PostgreSQL"],
   },
   {
-    title: "Database",
-    items: ["MongoDB", "PostgreSQL"],
+    title: "Design",
+    items: ["Figma", "UI/UX Design", "Design Systems", "Prototyping", "Responsive Design"],
   },
   {
     title: "Tools",
-    items: ["Git", "GitHub", "Vercel", "Figma"],
+    items: ["Git", "GitHub", "Vercel", "Storybook"],
   },
 ];
 
@@ -253,6 +260,34 @@ export const globalReach = {
   ],
   badges: ["Remote-first", "Async-friendly", "Fast to reply"],
 };
+
+// ============================================================================
+// FAQ — the questions a client actually asks before reaching out. Answering
+// them here removes friction right before the contact section. Renders only
+// while the array has entries.
+// ============================================================================
+export const faq = [
+  {
+    q: "What kind of projects do you take on?",
+    a: "SaaS applications, custom web applications, business websites and Figma-to-code UI engineering — either as a freelance engagement or embedded in your team. That ranges from a single scoped feature to a full product build.",
+  },
+  {
+    q: "How do we start a project?",
+    a: "Send a message describing what you're building. I'll come back with how I'd approach it — architecture, scope and a realistic timeline — before you commit to anything.",
+  },
+  {
+    q: "How do you price your work?",
+    a: "We scope the work together first, then agree the cost before anything starts — a fixed price for a clearly defined build, or an ongoing arrangement for longer engagements. No surprises mid-project.",
+  },
+  {
+    q: "Can you work with an existing codebase or team?",
+    a: "Yes. I currently build production applications inside a product team, so I'm comfortable joining an existing codebase, process and tooling rather than insisting on a rewrite.",
+  },
+  {
+    q: "What happens after launch?",
+    a: "You get a clean, documented handover your team can pick up — and I'm available for iteration and ongoing support once real usage starts revealing what to improve next.",
+  },
+];
 
 // ============================================================================
 // TESTIMONIALS

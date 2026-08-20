@@ -1,7 +1,7 @@
 import Reveal from "./Reveal";
 import ContactForm from "./ContactForm";
 import { site } from "@/data/config";
-import { GitHubIcon, LinkedInIcon, MailIcon, ArrowUpRight } from "./Icons";
+import { GitHubIcon, LinkedInIcon, MailIcon, WhatsAppIcon, ArrowUpRight } from "./Icons";
 
 const channels = [
   { label: "Email", value: site.email, href: site.socials.email, Icon: MailIcon },
@@ -12,6 +12,17 @@ const channels = [
     Icon: LinkedInIcon,
   },
   { label: "GitHub", value: "sanganiharsh786", href: site.socials.github, Icon: GitHubIcon },
+  // WhatsApp appears only once a number is set in config.
+  ...(site.socials.whatsapp
+    ? [
+        {
+          label: "WhatsApp",
+          value: "Chat directly",
+          href: `https://wa.me/${site.socials.whatsapp}`,
+          Icon: WhatsAppIcon,
+        },
+      ]
+    : []),
 ];
 
 export default function Contact() {

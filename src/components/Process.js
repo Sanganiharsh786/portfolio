@@ -24,7 +24,7 @@ export default function Process({ className = "" }) {
         <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {process.map((step, i) => (
             <Reveal key={step.no} delay={i * 80} as="li" className="relative">
-              <div className="card h-full p-6 transition-colors duration-300 hover:border-accent/40">
+              <div className="card card-lift h-full p-6">
                 <div className="flex items-center justify-between gap-3">
                   <span className="font-mono text-[11px] font-semibold tracking-[0.18em] text-accent">
                     {step.stage}

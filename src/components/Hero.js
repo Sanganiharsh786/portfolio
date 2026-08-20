@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { hero, site, stages } from "@/data/config";
 import SocialLinks from "./SocialLinks";
-import { ArrowRight, MapPinIcon } from "./Icons";
+import { ArrowRight, DownloadIcon, MapPinIcon } from "./Icons";
 
 // The stack a client is actually hiring for. Deliberately short — a long list
 // reads as "I've tried things", a short one reads as "this is what I do".
@@ -21,6 +21,10 @@ export default function Hero() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-40 left-1/3 h-[460px] w-[460px] -translate-x-1/2 rounded-full bg-accent/10 blur-[130px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-32 right-[6%] hidden h-[340px] w-[340px] rounded-full bg-accent-alt/[0.07] blur-[120px] lg:block"
       />
 
       <div className="container-content relative">
@@ -54,6 +58,16 @@ export default function Hero() {
               <Link href={hero.secondaryCta.href} className="btn-outline btn-lg nudge w-full sm:w-auto">
                 {hero.secondaryCta.label} <ArrowRight className="h-4 w-4" />
               </Link>
+              {/* Appears only once site.resumeUrl points at a PDF in /public. */}
+              {site.resumeUrl && (
+                <a
+                  href={site.resumeUrl}
+                  download
+                  className="btn-ghost btn-lg w-full sm:w-auto"
+                >
+                  <DownloadIcon className="h-4 w-4" aria-hidden="true" /> Résumé
+                </a>
+              )}
             </div>
 
             {/* Credibility row — three facts, no invented numbers. */}

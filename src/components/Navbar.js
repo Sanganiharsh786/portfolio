@@ -152,7 +152,9 @@ export default function Navbar() {
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
                   className={`relative rounded-full px-3.5 py-2 text-sm transition-colors ${
-                    isActive ? "text-white" : "text-neutral-400 hover:text-white"
+                    isActive
+                      ? "bg-ink-850/80 text-white"
+                      : "text-neutral-400 hover:bg-ink-850/50 hover:text-white"
                   }`}
                 >
                   {item.label}

@@ -5,7 +5,7 @@ import { ArrowRight, ExternalIcon, GitHubIcon } from "./Icons";
 /** Supporting project — condensed to the summary plus the top contributions. */
 export default function ProjectCard({ project }) {
   return (
-    <article className="card group flex h-full flex-col overflow-hidden transition-colors duration-300 hover:border-ink-600">
+    <article className="card card-lift group flex h-full flex-col overflow-hidden">
       <div className="relative aspect-[16/10] overflow-hidden border-b border-ink-700/60">
         <ProjectPreview project={project} />
       </div>

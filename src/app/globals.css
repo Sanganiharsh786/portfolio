@@ -174,9 +174,27 @@ html {
     @apply rounded-2xl border border-ink-700/70 bg-ink-900/60 backdrop-blur-sm;
   }
 
+  /* Interactive card — lifts slightly and picks up an accent edge on hover.
+     Opt-in (added per card), so static panels like the hero terminal stay put. */
+  .card-lift {
+    @apply transition-[transform,border-color,box-shadow] duration-300;
+  }
+  .card-lift:hover {
+    transform: translateY(-4px);
+    border-color: rgb(var(--accent) / 0.4);
+    box-shadow:
+      0 20px 44px -20px rgb(var(--shadow-color) / 0.55),
+      0 0 0 1px rgb(var(--accent) / 0.06);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card-lift:hover {
+      transform: none;
+    }
+  }
+
   /* min-h-11 keeps every button at the 44px minimum touch target. */
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950 active:scale-[0.98];
   }
   .btn-primary {
     @apply btn bg-accent font-semibold text-ink-950 hover:brightness-110;
@@ -184,6 +202,12 @@ html {
   }
   .btn-primary:hover {
     box-shadow: 0 10px 30px -8px rgb(var(--accent) / 0.75);
+    transform: translateY(-1px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn-primary:hover {
+      transform: none;
+    }
   }
   /* NOTE: these use var() rather than @apply text-neutral-*, because @apply
      inlines Tailwind's literal grey and would ignore the themed ramp below. */
@@ -200,8 +224,12 @@ html {
   }
 
   .tag {
-    @apply inline-flex max-w-full items-center break-words rounded-full border border-ink-700 bg-ink-850 px-3 py-1 font-mono text-xs;
+    @apply inline-flex max-w-full items-center break-words rounded-full border border-ink-700 bg-ink-850 px-3 py-1 font-mono text-xs transition-colors duration-200;
     color: rgb(var(--text-muted));
+  }
+  .tag:hover {
+    border-color: rgb(var(--accent) / 0.45);
+    color: rgb(var(--accent));
   }
 
   /* Section heading — one scale used everywhere, so no section shouts

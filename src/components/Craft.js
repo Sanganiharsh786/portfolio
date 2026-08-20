@@ -20,7 +20,7 @@ export default function Craft({ className = "" }) {
       <div className="grid gap-6 sm:grid-cols-2">
         {craft.map((item, i) => (
           <Reveal key={item.title} delay={(i % 2) * 80}>
-            <div className="card h-full p-6 sm:p-7">
+            <div className="card card-lift h-full p-6 sm:p-7">
               <div className="flex items-baseline gap-3">
                 <span className="font-mono text-[11px] text-neutral-600">
                   0{i + 1}
