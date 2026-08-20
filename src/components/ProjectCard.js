@@ -5,7 +5,7 @@ import { ArrowRight, ExternalIcon, GitHubIcon } from "./Icons";
 /** Supporting project — condensed to the summary plus the top contributions. */
 export default function ProjectCard({ project }) {
   return (
-    <article className="card group flex flex-col overflow-hidden transition-colors duration-300 hover:border-ink-600">
+    <article className="card group flex h-full flex-col overflow-hidden transition-colors duration-300 hover:border-ink-600">
       <div className="relative aspect-[16/10] overflow-hidden border-b border-ink-700/60">
         <ProjectPreview project={project} />
       </div>
@@ -35,38 +35,43 @@ export default function ProjectCard({ project }) {
           ))}
         </ul>
 
-        <ul className="mt-5 flex flex-wrap gap-1.5">
-          {project.technologies.map((tech) => (
-            <li key={tech} className="tag">
-              {tech}
-            </li>
-          ))}
-        </ul>
+        {/* Meta block: pinned to the bottom as one unit so the flexible
+            space lands above the tags — the tag→divider→button spacing
+            stays identical on every card regardless of content length. */}
+        <div className="mt-auto pt-6">
+          <ul className="flex flex-wrap gap-1.5">
+            {project.technologies.map((tech) => (
+              <li key={tech} className="tag">
+                {tech}
+              </li>
+            ))}
+          </ul>
 
-        <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-ink-700/60 pt-5">
-          <Link href={`/projects/${project.id}`} className="btn-outline nudge text-sm">
-            View Case Study <ArrowRight className="h-4 w-4" />
-          </Link>
-          {project.liveDemo && (
-            <a
-              href={project.liveDemo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-ghost text-sm"
-            >
-              <ExternalIcon className="h-4 w-4" aria-hidden="true" /> Live Site
-            </a>
-          )}
-          {project.github && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-ghost text-sm"
-            >
-              <GitHubIcon className="h-4 w-4" aria-hidden="true" /> Source
-            </a>
-          )}
+          <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-ink-700/60 pt-5">
+            <Link href={`/projects/${project.id}`} className="btn-outline nudge text-sm">
+              View Case Study <ArrowRight className="h-4 w-4" />
+            </Link>
+            {project.liveDemo && (
+              <a
+                href={project.liveDemo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost text-sm"
+              >
+                <ExternalIcon className="h-4 w-4" aria-hidden="true" /> Live Site
+              </a>
+            )}
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost text-sm"
+              >
+                <GitHubIcon className="h-4 w-4" aria-hidden="true" /> Source
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </article>

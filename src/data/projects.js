@@ -21,8 +21,8 @@ export const projects = [
     year: "2024",
     featured: true,
     role: "Frontend Developer",
-    url: "https://www.spacerenta.com/",
-    liveDemo: "https://www.spacerenta.com/",
+    url: "",
+    liveDemo: "",
     github: "",
     images: [],
     accent: "sky",
@@ -133,6 +133,68 @@ export const projects = [
         "Frontend Developer. I built the generation workflow, the property-research interface, the purchase and marketing surfaces, and the reusable component layer — integrating throughout with the backend services that do the generation.",
       outcome:
         "The platform is live at sanaldrone.com with the generation, research and purchase flows in production. No usage or business metrics are published for this project, so none are claimed here.",
+    },
+  },
+
+  {
+    id: "supply-ontario",
+    title: "Supply Ontario",
+    tagline: "Enterprise procurement and vendor management platform for the Government of Ontario",
+    category: "Enterprise / Government Platform",
+    year: "2022–2024",
+    featured: false,
+    role: "Frontend Developer",
+    url: "",
+    liveDemo: "",
+    github: "",
+    images: [],
+    accent: "sky",
+
+    summary:
+      "An enterprise procurement and vendor management platform built for the Government of Ontario, handling organization management, secure authentication, role-based permissions, procurement workflows and compliance across thousands of vendors and government administrators.",
+
+    problem:
+      "Government procurement involves strict approval processes, secure authentication, compliance requirements, multilingual support and complex vendor management workflows. All of this had to work at scale — thousands of vendors and administrators — while meeting accessibility and security standards.",
+
+    solution:
+      "A set of frontend applications covering organization management, user onboarding, role-based permissions, procurement workflows, document management and multilingual content, secured with Azure Active Directory authentication via MSAL. The system emphasized accessibility, security and maintainability throughout.",
+
+    contribution: [
+      "Worked on multiple frontend applications spanning organization management, user onboarding and role-based permissions.",
+      "Built procurement workflows and document management interfaces for vendor onboarding, approvals and compliance tracking.",
+      "Integrated Azure Active Directory authentication using MSAL for secure sign-in and role-based access.",
+      "Implemented multilingual content support to serve both English and French users.",
+      "Developed accessible, maintainable UI components that scaled across thousands of vendors and government administrators.",
+    ],
+
+    keyFeatures: [
+      "Organization management and user onboarding",
+      "Role-based permissions and access control",
+      "Procurement and approval workflows",
+      "Document management and compliance tracking",
+      "Azure Active Directory authentication (MSAL)",
+      "Multilingual (English / French) content support",
+      "Accessibility-first, secure and maintainable UI",
+    ],
+
+    technologies: ["Next.js", "React", "TypeScript", "Azure", "MSAL", "Contentful"],
+
+    caseStudy: {
+      challenge:
+        "Government procurement carries strict approval processes, compliance requirements, secure authentication and multilingual obligations — all at a scale of thousands of vendors and administrators. The frontend had to stay accessible, secure and maintainable while supporting genuinely complex vendor management workflows.",
+      approach:
+        "I worked across multiple frontend applications, treating security, accessibility and maintainability as first-class requirements rather than afterthoughts. Authentication was handled through Azure Active Directory via MSAL, content was managed for multiple languages, and workflows were broken down so procurement, onboarding and approvals each stayed legible.",
+      built: [
+        "Organization management and user onboarding interfaces.",
+        "Role-based permission and access-control surfaces.",
+        "Procurement workflows, approvals and document management views.",
+        "Azure AD authentication integration using MSAL.",
+        "Multilingual content support across the applications.",
+      ],
+      myRole:
+        "Frontend Developer. I built and maintained multiple frontend applications covering organization management, onboarding, permissions, procurement workflows, document management, multilingual content and Azure authentication — with a focus on accessibility, security and maintainability.",
+      outcome:
+        "The platform modernized government procurement by providing secure digital processes for vendor onboarding, approvals, document management and compliance tracking. As a government platform, no public usage or business metrics are claimed here.",
     },
   },
 ];

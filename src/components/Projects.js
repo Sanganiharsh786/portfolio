@@ -23,7 +23,7 @@ export default function Projects() {
       {supportingProjects.length > 0 && (
         <div className="mt-6 grid gap-6 sm:mt-8 lg:grid-cols-2">
           {supportingProjects.map((project, i) => (
-            <Reveal key={project.id} delay={(i % 2) * 90}>
+            <Reveal key={project.id} delay={(i % 2) * 90} className="h-full">
               <ProjectCard project={project} />
             </Reveal>
           ))}
