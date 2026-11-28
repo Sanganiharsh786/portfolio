@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getLenis } from "./SmoothScroll";
 
 /** Appears once you're a screen or so down; returns you to the top. */
 export default function BackToTop() {
@@ -14,6 +15,8 @@ export default function BackToTop() {
   }, []);
 
   const toTop = () => {
+    const lenis = getLenis();
+    if (lenis) return lenis.scrollTo(0, { duration: 1.6 });
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   };

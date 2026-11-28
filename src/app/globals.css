@@ -75,7 +75,6 @@ html.light {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
   /* Stop iOS Safari from inflating type when the phone is rotated. */
   -webkit-text-size-adjust: 100%;
 }
@@ -171,7 +170,7 @@ html {
   }
 
   .card {
-    @apply rounded-2xl border border-ink-700/70 bg-ink-900/60 backdrop-blur-sm;
+    @apply relative rounded-2xl border border-ink-700/70 bg-ink-900/60 backdrop-blur-sm;
   }
 
   /* Interactive card — lifts slightly and picks up an accent edge on hover.
@@ -259,6 +258,56 @@ html.light .btn-primary {
 .monogram::before {
   content: attr(data-monogram);
 }
+/* Project-cover monogram: stroked outline in the cover's hue. */
+.monogram-outline::before {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(var(--cover-hue, var(--accent)) / 0.22);
+}
+html.light .monogram-outline::before {
+  -webkit-text-stroke-color: rgb(var(--cover-hue, var(--accent)) / 0.3);
+}
+
+/* ============================================================
+   Card spotlight — a 1px border glow that follows the cursor
+   across any .card (driven by CardSpotlight.js). Border-only via
+   a mask, so it never tints the card's content.
+   ============================================================ */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgb(var(--accent) / 0.55),
+    rgb(var(--accent-alt) / 0.18) 40%,
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.card[data-spot="true"]::before {
+  opacity: 1;
+}
+
+/* Footer wordmark: huge, fading out toward the bottom edge. */
+.footer-wordmark {
+  font-size: clamp(3.25rem, 14.5vw, 12.5rem);
+}
+.footer-wordmark::before {
+  background: linear-gradient(to bottom, rgb(var(--text-strong) / 0.1), rgb(var(--text-strong) / 0) 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 
 /* Subtle grid background helper */
 .bg-grid {
@@ -287,15 +336,41 @@ html.light .btn-primary {
    ============================================================ */
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(24px);
+  filter: blur(6px);
   transition:
-    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
 }
 .reveal.is-visible {
   opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Line-by-line headline: each .line masks its inner span, which slides up
+   into place with a small per-line stagger (--i). */
+.reveal-lines {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.reveal-lines .line {
+  display: block;
+  overflow: hidden;
+  /* Room for descenders (y, g) that would otherwise be clipped. */
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.reveal-lines .line > span {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i, 0) * 90ms + var(--reveal-delay, 0ms));
+}
+.reveal-lines.is-visible .line > span {
   transform: none;
 }
 
@@ -303,6 +378,126 @@ html.light .btn-primary {
   .reveal {
     opacity: 1;
     transform: none;
+    filter: none;
+  }
+  .reveal-lines .line > span {
+    transform: none;
+  }
+}
+
+/* ============================================================
+   Smooth scrolling (Lenis) — native smooth-scroll must be off
+   while Lenis drives the page, or the two fight each other.
+   ============================================================ */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+html.lenis {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* ============================================================
+   Hero rotating word — every word sits in the same grid cell;
+   the active one is in place, the rest wait below or exit above.
+   ============================================================ */
+.word-rotator {
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.word-rotator > span {
+  grid-area: 1 / 1;
+  transform: translateY(105%);
+  opacity: 0;
+  transition:
+    transform 0.75s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.5s ease;
+}
+.word-rotator > span[data-state="active"] {
+  transform: none;
+  opacity: 1;
+}
+.word-rotator > span[data-state="prev"] {
+  transform: translateY(-105%);
+}
+
+/* ============================================================
+   Closing "time" panel — a deeper, glassier surface than a card.
+   ============================================================ */
+.time-panel {
+  background:
+    radial-gradient(120% 90% at 85% 40%, rgb(var(--accent) / 0.1), transparent 60%),
+    linear-gradient(160deg, rgb(var(--ink-850)), rgb(var(--ink-950)) 70%);
+  box-shadow:
+    inset 0 1px 0 rgb(var(--hairline) / 0.06),
+    0 40px 80px -40px rgb(var(--shadow-color) / 0.6);
+}
+
+/* FAQ reading-time ring: fills over the answer's read time. */
+@keyframes faq-ring {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.faq-ring {
+  animation: faq-ring var(--read, 10s) linear forwards;
+  /* Held until the FAQ scrolls into view, so it isn't over before anyone sees it. */
+  animation-play-state: paused;
+}
+.is-visible .faq-ring {
+  animation-play-state: running;
+}
+
+/* ============================================================
+   Hero card tilt (TiltCard.js) — glass panel that leans toward
+   the pointer, with a soft sheen tracking the cursor.
+   ============================================================ */
+.tilt-card {
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+.tilt-card[data-active="true"] {
+  transition-duration: 0.12s;
+}
+.tilt-card > .card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 0%),
+    rgb(var(--accent) / 0.09),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.tilt-card[data-active="true"] > .card::after {
+  opacity: 1;
+}
+/* Hairline gradient edge so the glass reads against the 3D orb behind it. */
+.glass-edge {
+  box-shadow:
+    inset 0 1px 0 rgb(var(--hairline) / 0.08),
+    0 30px 80px -30px rgb(var(--shadow-color) / 0.7);
+}
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  .tilt-card {
+    transform: none !important;
   }
 }
 

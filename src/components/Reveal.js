@@ -12,6 +12,7 @@ export default function Reveal({
   className = "",
   delay = 0,
   as: Tag = "div",
+  ...rest
 }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
@@ -51,6 +52,7 @@ export default function Reveal({
 
   return (
     <Tag
+      {...rest}
       ref={ref}
       className={`reveal ${visible ? "is-visible" : ""} ${className}`}
       style={delay ? { "--reveal-delay": `${delay}ms` } : undefined}

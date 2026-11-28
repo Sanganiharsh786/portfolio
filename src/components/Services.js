@@ -15,9 +15,16 @@ export default function Services({ className = "" }) {
       <div className="grid gap-px overflow-hidden rounded-2xl border border-ink-700/70 bg-ink-700/50 sm:grid-cols-2">
         {services.map((service, i) => (
           <Reveal key={service.no} delay={(i % 2) * 80}>
-            <div className="group h-full bg-ink-900 p-6 transition-colors duration-300 hover:bg-ink-850 sm:p-8">
-              <span className="font-mono text-sm text-accent">{service.no}</span>
-              <h3 className="mt-3 text-lg font-semibold tracking-tight text-white">
+            <div className="group relative h-full overflow-hidden bg-ink-900 p-6 transition-colors duration-300 hover:bg-ink-850 sm:p-8">
+              {/* Accent rule that draws across the top on hover. */}
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-gradient-to-r from-accent via-accent-alt to-transparent transition-transform duration-500 ease-out group-hover:scale-x-100"
+              />
+              <span className="inline-flex h-8 min-w-8 items-center justify-center rounded-lg border border-accent/25 bg-accent/[0.08] px-2 font-mono text-xs text-accent transition-colors duration-300 group-hover:border-accent/50">
+                {service.no}
+              </span>
+              <h3 className="mt-4 text-lg font-semibold tracking-tight text-white">
                 {service.title}
               </h3>
               <p className="mt-2.5 text-[15px] leading-relaxed text-neutral-400">

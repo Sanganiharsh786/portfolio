@@ -1,6 +1,8 @@
 import "./globals.css";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import { site, siteUrl } from "@/data/config";
+import { site, siteUrl, services, skillGroups } from "@/data/config";
+import SmoothScroll from "@/components/SmoothScroll";
+import CardSpotlight from "@/components/CardSpotlight";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -28,22 +30,34 @@ export const metadata = {
   applicationName: "Harsh Sangani — Portfolio",
   keywords: [
     "Harsh Sangani",
+    "Sangani Harsh",
     "Software Engineer",
     "React Developer",
     "Next.js Developer",
-    "TypeScript",
+    "TypeScript Developer",
     "Frontend Developer",
+    "Full-stack Developer",
     "Freelance Web Developer",
+    "Hire React Developer",
+    "Freelance Next.js Developer India",
+    "Web Developer Ahmedabad",
+    "SaaS Developer",
+    "UI Engineer",
   ],
   authors: [{ name: site.name, url: siteUrl }],
   creator: site.name,
+  publisher: site.name,
+  category: "technology",
   alternates: { canonical: "/" },
+  formatDetection: { email: false, address: false, telephone: false },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
     url: siteUrl,
     siteName: "Harsh Sangani — Portfolio",
-    type: "website",
+    type: "profile",
+    firstName: "Harsh",
+    lastName: "Sangani",
     locale: "en_US",
   },
   twitter: {
@@ -57,7 +71,23 @@ export const metadata = {
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  // Set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION / NEXT_PUBLIC_BING_SITE_VERIFICATION
+  // to the tokens from Search Console / Bing Webmaster Tools.
+  verification: {
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION && {
+      google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    }),
+    ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION && {
+      other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION },
+    }),
   },
 };
 
@@ -69,23 +99,52 @@ export const viewport = {
   colorScheme: "dark light",
 };
 
-// Structured data: helps search engines associate the name, role and profiles.
-const personSchema = {
+// Structured data as one linked graph: the Person is the entity, the WebSite
+// is published by them, and the home page is their ProfilePage. Shared @ids
+// let pages point back at the same Person (home: ProfilePage, projects/[id]:
+// CreativeWork) by the same @id strings.
+const PERSON_ID = `${siteUrl}/#person`;
+const WEBSITE_ID = `${siteUrl}/#website`;
+
+const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.name,
-  url: siteUrl,
-  jobTitle: "Software Engineer",
-  email: `mailto:${site.email}`,
-  worksFor: { "@type": "Organization", name: site.company },
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Ahmedabad",
-    addressRegion: "Gujarat",
-    addressCountry: "IN",
-  },
-  knowsAbout: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "Node.js"],
-  sameAs: [site.socials.github, site.socials.linkedin],
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": PERSON_ID,
+      name: site.name,
+      alternateName: site.legalName,
+      givenName: "Harsh",
+      familyName: "Sangani",
+      url: siteUrl,
+      image: `${siteUrl}/opengraph-image`,
+      description: DESCRIPTION,
+      jobTitle: site.role,
+      email: `mailto:${site.email}`,
+      worksFor: { "@type": "Organization", name: site.company },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Ahmedabad",
+        addressRegion: "Gujarat",
+        addressCountry: "IN",
+      },
+      knowsAbout: skillGroups.flatMap((g) => g.items),
+      makesOffer: services.map((s) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: s.title, description: s.desc },
+      })),
+      sameAs: [site.socials.github, site.socials.linkedin],
+    },
+    {
+      "@type": "WebSite",
+      "@id": WEBSITE_ID,
+      url: siteUrl,
+      name: "Harsh Sangani — Portfolio",
+      description: DESCRIPTION,
+      inLanguage: "en",
+      publisher: { "@id": PERSON_ID },
+    },
+  ],
 };
 
 export default function RootLayout({ children }) {
@@ -104,8 +163,10 @@ export default function RootLayout({ children }) {
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
+        <SmoothScroll />
+        <CardSpotlight />
         {children}
       </body>
     </html>
