@@ -9,10 +9,16 @@ import { ArrowRight, ExternalIcon, GitHubIcon } from "./Icons";
  */
 export default function FeaturedProject({ project }) {
   return (
-    <article className="card overflow-hidden">
+    <article className="card group overflow-hidden">
       {/* Visual */}
-      <div className="relative aspect-[16/10] border-b border-ink-700/60 sm:aspect-[2/1] lg:aspect-[21/9]">
-        <ProjectPreview project={project} priority />
+      <div className="relative border-b border-ink-700/60 sm:aspect-[2/1] lg:aspect-[21/9]">
+        <ProjectPreview
+          project={project}
+          priority
+          size="lg"
+          heading="h3"
+          className="min-h-[320px] sm:min-h-0"
+        />
         <span className="absolute left-4 top-4 rounded-full border border-accent/30 bg-ink-950/85 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-accent backdrop-blur sm:left-6 sm:top-6">
           Featured
         </span>
@@ -20,22 +26,7 @@ export default function FeaturedProject({ project }) {
 
       {/* Story */}
       <div className="p-6 sm:p-8 lg:p-10">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-neutral-500">
-          <span>{project.category}</span>
-          <span aria-hidden="true" className="h-3 w-px bg-ink-600" />
-          <span>{project.year}</span>
-          <span aria-hidden="true" className="h-3 w-px bg-ink-600" />
-          <span>{project.role}</span>
-        </div>
-
-        <h3 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-          <Link href={`/projects/${project.id}`} className="transition-colors hover:text-accent">
-            {project.title}
-          </Link>
-        </h3>
-        <p className="mt-1.5 text-[15px] text-neutral-400">{project.tagline}</p>
-
-        <div className="mt-8 grid gap-8 border-t border-ink-700/60 pt-8 lg:grid-cols-2 lg:gap-12">
+        <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
           <dl className="space-y-6">
             <div>
               <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">

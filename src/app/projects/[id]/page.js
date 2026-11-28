@@ -7,6 +7,7 @@ import Reveal from "@/components/Reveal";
 import ProjectPreview from "@/components/ProjectPreview";
 import BackToTop from "@/components/BackToTop";
 import { GitHubIcon, ExternalIcon, ArrowRight } from "@/components/Icons";
+import { site, siteUrl } from "@/data/config";
 
 // Pre-generate a static page for every published project.
 export function generateStaticParams() {
@@ -16,15 +17,61 @@ export function generateStaticParams() {
 export function generateMetadata({ params }) {
   const project = getProjectById(params.id);
   if (!project) return { title: "Project not found" };
+  const url = `/projects/${project.id}`;
   return {
     title: `${project.title} — ${project.tagline}`,
     description: project.summary,
-    alternates: { canonical: `/projects/${project.id}` },
+    keywords: [project.title, project.category, ...project.technologies, "case study", "Harsh Sangani"],
+    alternates: { canonical: url },
     openGraph: {
       title: `${project.title} — Case Study`,
       description: project.summary,
       type: "article",
+      url,
+      siteName: "Harsh Sangani — Portfolio",
+      authors: [siteUrl],
+      tags: project.technologies,
     },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} — Case Study`,
+      description: project.summary,
+    },
+  };
+}
+
+// Case-study structured data: the project as a CreativeWork authored by the
+// same Person entity declared in the root layout, plus a breadcrumb trail.
+function projectSchema(project) {
+  const url = `${siteUrl}/projects/${project.id}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${url}#work`,
+        name: project.title,
+        headline: `${project.title} — ${project.tagline}`,
+        description: project.summary,
+        url,
+        image: `${url}/opengraph-image`,
+        genre: project.category,
+        dateCreated: project.year,
+        keywords: project.technologies.join(", "),
+        inLanguage: "en",
+        author: { "@type": "Person", "@id": `${siteUrl}/#person`, name: site.name },
+        isPartOf: { "@id": `${siteUrl}/#website` },
+        ...(project.liveDemo && { sameAs: project.liveDemo }),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+          { "@type": "ListItem", position: 2, name: "Work", item: `${siteUrl}/#work` },
+          { "@type": "ListItem", position: 3, name: project.title, item: url },
+        ],
+      },
+    ],
   };
 }
 
@@ -62,6 +109,10 @@ export default function CaseStudyPage({ params }) {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectSchema(project)) }}
+      />
       <a href="#case-study" className="skip-link">
         Skip to content
       </a>
@@ -69,12 +120,23 @@ export default function CaseStudyPage({ params }) {
       <main id="case-study" className="pt-24 sm:pt-28">
         <article className="container-content max-w-4xl pb-20">
           <Reveal>
-            <Link
-              href="/#work"
-              className="nudge mb-8 inline-flex items-center gap-2 text-sm text-neutral-400 transition-colors hover:text-white"
-            >
-              <ArrowRight className="h-4 w-4 rotate-180" aria-hidden="true" /> Back to work
-            </Link>
+            {/* Visible breadcrumb — mirrors the BreadcrumbList structured data. */}
+            <nav aria-label="Breadcrumb" className="mb-8">
+              <ol className="flex flex-wrap items-center gap-2 text-sm text-neutral-400">
+                <li>
+                  <Link
+                    href="/#work"
+                    className="nudge inline-flex items-center gap-2 transition-colors hover:text-white"
+                  >
+                    <ArrowRight className="h-4 w-4 rotate-180" aria-hidden="true" /> Work
+                  </Link>
+                </li>
+                <li aria-hidden="true" className="text-neutral-600">/</li>
+                <li aria-current="page" className="text-neutral-300">
+                  {project.title}
+                </li>
+              </ol>
+            </nav>
           </Reveal>
 
           {/* Header */}
@@ -121,8 +183,8 @@ export default function CaseStudyPage({ params }) {
 
           {/* Visual */}
           <Reveal className="mt-10" delay={80}>
-            <div className="aspect-[16/10] overflow-hidden rounded-2xl border border-ink-700/70 sm:aspect-[16/9]">
-              <ProjectPreview project={project} priority />
+            <div className="group aspect-[4/3] overflow-hidden rounded-2xl border border-ink-700/70 xs:aspect-[16/10] sm:aspect-[16/9]">
+              <ProjectPreview project={project} priority size="lg" showTitle={false} />
             </div>
           </Reveal>
 

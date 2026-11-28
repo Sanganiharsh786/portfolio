@@ -7,22 +7,11 @@ export default function ProjectCard({ project }) {
   return (
     <article className="card card-lift group flex h-full flex-col overflow-hidden">
       <div className="relative aspect-[16/10] overflow-hidden border-b border-ink-700/60">
-        <ProjectPreview project={project} />
+        <ProjectPreview project={project} heading="h3" />
       </div>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-neutral-500">
-          <span>{project.category}</span>
-          <span aria-hidden="true" className="h-3 w-px bg-ink-600" />
-          <span>{project.year}</span>
-        </div>
-
-        <h3 className="mt-2.5 text-xl font-semibold tracking-tight text-white">
-          <Link href={`/projects/${project.id}`} className="transition-colors hover:text-accent">
-            {project.title}
-          </Link>
-        </h3>
-        <p className="mt-1 text-sm text-neutral-500">{project.tagline}</p>
+        <p className="text-sm font-medium text-neutral-300">{project.tagline}</p>
 
         <p className="mt-4 text-[15px] leading-relaxed text-neutral-400">{project.summary}</p>
 

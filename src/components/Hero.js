@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { hero, site, stages } from "@/data/config";
 import SocialLinks from "./SocialLinks";
+import RotatingWord from "./RotatingWord";
+import HeroScene from "./HeroScene";
+import TiltCard from "./TiltCard";
 import { ArrowRight, DownloadIcon, MapPinIcon } from "./Icons";
 
 // The stack a client is actually hiring for. Deliberately short — a long list
@@ -13,11 +16,13 @@ export default function Hero() {
       id="home"
       className="relative scroll-mt-20 overflow-hidden pt-28 pb-14 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24"
     >
-      {/* Background: subtle grid + a single soft glow. No particles, no mesh. */}
+      {/* Background: subtle grid + soft glows (the no-WebGL fallback), with the
+          three.js signal field / orb layered on top once the page is idle. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top,black,transparent_72%)]"
       />
+      <HeroScene className="[mask-image:linear-gradient(to_bottom,black_72%,transparent)]" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-40 left-1/3 h-[460px] w-[460px] -translate-x-1/2 rounded-full bg-accent/10 blur-[130px]"
@@ -40,10 +45,19 @@ export default function Hero() {
             </p>
 
             <h1 className="animate-fade-up text-[2rem] font-semibold leading-[1.12] tracking-tight text-white xs:text-[2.35rem] sm:text-5xl sm:leading-[1.08] lg:text-[3.4rem]">
-              {hero.headline.lead}{" "}
-              <span className="bg-gradient-to-br from-accent to-accent-soft bg-clip-text text-transparent">
-                {hero.headline.accent}
+              {/* Name + role inside the h1: the strongest on-page signal for
+                  "Harsh Sangani" / "React & Next.js developer" searches. */}
+              <span className="mb-4 block font-mono text-[11px] font-medium uppercase leading-relaxed tracking-[0.2em] text-accent sm:text-[13px] sm:tracking-[0.22em]">
+                {site.name}
+                <span aria-hidden="true" className="hidden text-neutral-500 sm:inline"> · </span>
+                <span className="sr-only sm:hidden">, </span>
+                <span className="block sm:inline">{hero.kicker}</span>
               </span>
+              {hero.headline.lead}{" "}
+              <span className="block">
+                <RotatingWord words={hero.headline.rotating} />
+              </span>{" "}
+              {hero.headline.accent}
             </h1>
 
             <p className="mx-auto mt-6 max-w-xl animate-fade-up text-[15px] leading-relaxed text-neutral-400 sm:text-lg lg:mx-0 [animation-delay:100ms]">
@@ -98,7 +112,8 @@ export default function Hero() {
               className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-accent/[0.07] blur-3xl"
             />
 
-            <div className="card relative overflow-hidden">
+            <TiltCard>
+            <div className="card glass-edge relative overflow-hidden !bg-ink-900/75 !backdrop-blur-xl">
               {/* Panel header */}
               <div className="flex items-center gap-2 border-b border-ink-700/60 bg-ink-850/60 px-4 py-3 sm:px-5">
                 <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-ink-600" />
@@ -156,6 +171,7 @@ export default function Hero() {
                 ))}
               </div>
             </div>
+            </TiltCard>
           </div>
         </div>
       </div>

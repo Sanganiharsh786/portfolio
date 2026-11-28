@@ -24,16 +24,18 @@ export default function Process({ className = "" }) {
         <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {process.map((step, i) => (
             <Reveal key={step.no} delay={i * 80} as="li" className="relative">
-              <div className="card card-lift h-full p-6">
+              <div className="card card-lift group h-full p-6">
                 <div className="flex items-center justify-between gap-3">
                   <span className="font-mono text-[11px] font-semibold tracking-[0.18em] text-accent">
                     {step.stage}
                   </span>
-                  <span className="font-mono text-sm text-neutral-700">{step.no}</span>
+                  <span className="font-mono text-sm text-neutral-700 transition-colors duration-300 group-hover:text-accent">
+                    {step.no}
+                  </span>
                 </div>
                 <span
                   aria-hidden="true"
-                  className="mt-4 block h-2.5 w-2.5 rounded-full bg-accent/70 ring-4 ring-ink-950"
+                  className="mt-4 block h-2.5 w-2.5 rounded-full bg-accent/70 ring-4 ring-ink-950 transition-[background-color,box-shadow] duration-300 group-hover:bg-accent group-hover:shadow-[0_0_0_6px_rgb(var(--accent)/0.15)]"
                 />
                 <h3 className="mt-4 text-base font-semibold tracking-tight text-white">
                   {step.title}

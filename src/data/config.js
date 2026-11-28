@@ -23,6 +23,13 @@ export const site = {
   email: "sanganiharsh786@gmail.com",
   availability: "Available for freelance & full-time opportunities",
 
+  // Local time shown by the live clocks. IST has no daylight saving, so a
+  // fixed offset is exact all year round.
+  timeZone: { label: "IST", city: "Ahmedabad", offsetMinutes: 330 },
+  // Rough desk hours in local time (24h). Only drives the "at my desk / off
+  // for the day" hint next to the clock — adjust to match reality.
+  workingHours: { start: 10, end: 19 },
+
   // Path to a resume PDF placed in /public (e.g. "/resume.pdf").
   // Leave empty and every "Download Résumé" button stays hidden.
   resumeUrl: "",
@@ -37,13 +44,28 @@ export const site = {
   },
 };
 
+// Primary navigation — shared by the header and the footer.
+export const navItems = [
+  { label: "Home", href: "/#home" },
+  { label: "About", href: "/#about" },
+  { label: "Work", href: "/#work" },
+  { label: "Services", href: "/#services" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Contact", href: "/#contact" },
+];
+
 // ============================================================================
 // HERO — the five things a visitor must understand in five seconds.
 // ============================================================================
 export const hero = {
   badge: "Available for freelance & frontend/full-stack opportunities",
+  // Shown above the headline, inside the <h1>, next to the name.
+  kicker: "React & Next.js Developer",
   headline: {
-    lead: "I build modern web applications",
+    lead: "I build",
+    // Cycled in the hero; the first entry is what screen readers and
+    // reduced-motion visitors get.
+    rotating: ["modern web apps", "SaaS platforms", "dashboards", "marketplaces"],
     accent: "that turn ideas into products.",
   },
   supporting:

@@ -2,18 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { site } from "@/data/config";
+import { navItems, site } from "@/data/config";
 import ThemeToggle from "./ThemeToggle";
+import { getLenis } from "./SmoothScroll";
 import { ArrowRight } from "./Icons";
-
-const navItems = [
-  { label: "Home", href: "/#home" },
-  { label: "About", href: "/#about" },
-  { label: "Work", href: "/#work" },
-  { label: "Services", href: "/#services" },
-  { label: "Experience", href: "/#experience" },
-  { label: "Contact", href: "/#contact" },
-];
 
 const sectionIds = navItems.map((item) => item.href.split("#")[1]);
 
@@ -106,11 +98,20 @@ export default function Navbar() {
       }
     };
 
+    // Smooth-scrolled hash links skip React's onClick, so close on their
+    // custom event too.
+    const panel = panelRef.current;
+    const onNav = () => setOpen(false);
+    panel?.addEventListener("smooth-nav", onNav);
+
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    getLenis()?.stop();
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
+      getLenis()?.start();
+      panel?.removeEventListener("smooth-nav", onNav);
       window.removeEventListener("keydown", onKey);
     };
   }, [open, closeMenu]);
@@ -207,6 +208,7 @@ export default function Navbar() {
         <div
           id="mobile-menu"
           ref={panelRef}
+          data-lenis-prevent
           className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-ink-700/70 bg-ink-950/95 backdrop-blur-md lg:hidden"
         >
           <ul className="container-content flex flex-col py-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
